@@ -22,7 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="studio.css?v=9">
-  <link rel="stylesheet" href="atom.css?v=9">
+  <link rel="stylesheet" href="atom.css?v=10">
+  <link rel="stylesheet" href="refinements.css?v=10">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -32,7 +33,7 @@
     <button class="menu-button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">Abrir menú</span></button>
     <nav id="menu" aria-label="Navegación principal">
       <a class="active" href="#inicio">Inicio</a>
-      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#sobre-mi">Servicios</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#contacto">Contacto</a>
       <button id="language-toggle" type="button" aria-label="Cambiar a español" title="Español"><img src="assets/flag-es.svg" width="24" height="16" alt=""></button>
@@ -58,14 +59,42 @@
     <section class="about section" id="sobre-mi" aria-labelledby="about-title">
       <h2 class="display-section-title">De la idea a la web.</h2>
       <div class="about-content">
-        <div class="developer-art" aria-hidden="true"><svg viewBox="0 0 440 320" fill="none"><ellipse cx="220" cy="284" rx="174" ry="18" fill="#a8436222"/><path d="M66 178 245 117l138 56-179 67z" fill="#f2d1dc" stroke="#7b2748" stroke-width="5"/><path d="M90 182v93m260-93v93m-142-40v49" stroke="#7b2748" stroke-width="7"/><path d="M202 151V38l134 38v113z" fill="#45152d" stroke="#9c3b62" stroke-width="6"/><path d="m213 54 111 31v83l-111-31z" fill="#fbecf1"/><path d="m224 72 80 22m-80-9 58 16m-58-3 88 25m-88-12 68 19" stroke="#b95b7f" stroke-width="5" stroke-linecap="round"/><path d="m254 167-10 24 42 11 8-18" fill="#7b2748"/><circle cx="128" cy="140" r="23" fill="#dda590"/><path d="M105 129c0-29 42-36 48-5l-20-7-19 18z" fill="#542039"/><path d="M102 163c-23 14-29 48-21 72l43 9 29-68-16-17z" fill="#a83e62"/><path d="m136 171 27 28 43-15" stroke="#dda590" stroke-width="13" stroke-linecap="round"/><path d="m93 237 35 5 9 41m-35-37-21 37" stroke="#421a30" stroke-width="17" stroke-linecap="round"/><path d="M53 190q-16 0-16 19v45q0 17 21 17h43v-14H57v-48q0-19-4-19z" fill="#bd6481"/></svg></div>
+        <div class="interface-art" aria-hidden="true">
+          <svg viewBox="0 0 560 400" fill="none">
+            <defs><linearGradient id="panel" x1="50" y1="50" x2="480" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#30212d"/><stop offset="1" stop-color="#151219"/></linearGradient><linearGradient id="silk" x1="300" y1="100" x2="420" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#b4d3da"/><stop offset=".5" stop-color="#9a779b"/><stop offset="1" stop-color="#791e41"/></linearGradient></defs>
+            <path d="M20 340H540M45 45V365M515 45V365" stroke="#ffffff0b"/>
+            <g class="art-desktop"><rect x="48" y="48" width="438" height="288" rx="12" fill="url(#panel)" stroke="#ffffff26"/><path d="M49 80H485" stroke="#ffffff16"/><circle cx="66" cy="64" r="3" fill="#e79ab3"/><circle cx="78" cy="64" r="3" fill="#b2ccd3"/><circle cx="90" cy="64" r="3" fill="#ffffff33"/><rect x="208" y="59" width="112" height="9" rx="4.5" fill="#ffffff07"/>
+            <path d="M80 110H96M88 110V127" stroke="#ed9ab3" stroke-width="2" stroke-linecap="round"/><path d="M362 115H385M397 115H420M432 115H454" stroke="#ffffff38" stroke-width="3" stroke-linecap="round"/>
+            <path d="M82 167H238M82 187H213M82 207H229" stroke="#f6eff2" stroke-width="9" stroke-linecap="round"/><path d="M82 235H223M82 246H200" stroke="#b9adb5" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><rect x="78" y="266" width="85" height="24" rx="4" fill="#8d153d"/><path d="M92 278H133M142 275L146 278L142 281" stroke="#f6eff2" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M344 140C276 167 279 264 345 286C406 306 460 264 441 215C425 171 388 122 344 140Z" fill="url(#silk)"/><path d="M322 160C375 170 357 247 411 265M303 189C353 199 340 268 391 283M346 138C394 158 381 222 441 234" stroke="#fff" stroke-opacity=".2" stroke-width="1.4"/>
+            <path d="M81 317H159M173 317H251M265 317H343M357 317H435" stroke="#ffffff12" stroke-width="3"/></g>
+            <g class="art-phone"><rect x="401" y="181" width="109" height="194" rx="16" fill="#100d10" stroke="#bd9daa" stroke-opacity=".6"/><rect x="410" y="190" width="91" height="176" rx="10" fill="#231823"/><rect x="440" y="195" width="30" height="4" rx="2" fill="#ffffff30"/><path d="M422 218H434M428 218V230" stroke="#ed9ab3" stroke-width="1.5" stroke-linecap="round"/><path d="M422 248H479M422 260H471M422 272H483" stroke="#f6eff2" stroke-width="4" stroke-linecap="round"/><rect x="421" y="290" width="70" height="39" rx="5" fill="url(#silk)"/><rect x="422" y="343" width="43" height="10" rx="3" fill="#8d153d"/></g>
+            <g class="art-cursor"><path d="M291 275L292 299L299 293L305 304L310 301L304 290L314 289L291 275Z" fill="#b6d8df" stroke="#100d10" stroke-width="2"/></g>
+            <path d="M30 129H47M38 121V137M521 124H535M528 117V131" stroke="#b6d8df" stroke-opacity=".45"/>
+          </svg>
+        </div>
         <h3 id="about-title">Diseño páginas que se ven bien y funcionan <em>en cualquier dispositivo.</em></h3>
         <div class="about-text">
           <p>Trabajo desde la primera idea hasta una página lista para compartir. Cada proyecto busca explicar lo importante con orden, personalidad y una experiencia cómoda desde computadora o celular.</p>
-          <ul class="skills-list" aria-label="Servicios">
-            <li>Diseño y desarrollo web</li><li>Tiendas y catálogos</li><li>Adaptación móvil</li><li>Seguimiento SEO</li><li>Mantenimiento web</li>
-          </ul>
+          <a class="text-action" href="#servicios">Encuentra lo que necesitas <span aria-hidden="true">↓</span></a>
         </div>
+      </div>
+      <div class="service-list" id="servicios" aria-label="Servicios">
+        <article class="service">
+          <svg class="service-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="4" y="7" width="32" height="26" rx="4"/><path d="M4 15H36M10 11H11M15 11H16M11 22H21M11 27H26"/></svg>
+          <div><h3>Diseño y desarrollo web</h3><p>Una página con identidad propia que explica tu negocio y guía a tus visitantes. Desde la primera idea hasta su publicación.</p></div>
+          <a href="#contacto" data-service="website">Diseñemos tu web <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="service">
+          <svg class="service-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="5" y="6" width="12" height="15" rx="2"/><rect x="23" y="6" width="12" height="15" rx="2"/><path d="M5 27H17M5 32H13M23 27H35M23 32H31"/></svg>
+          <div><h3>Catálogos y tiendas</h3><p>Productos bien presentados, navegación clara y una experiencia de compra pensada para tu negocio. El alcance se define contigo.</p></div>
+          <a href="#contacto" data-service="catalog">Presenta tus productos <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="service">
+          <svg class="service-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="10"/><path d="M24 24L34 34M11 20L16 15L20 18L24 12"/></svg>
+          <div><h3>SEO y cuidado continuo</h3><p>Seguimiento de visibilidad, mejoras de contenido y mantenimiento para que tu página siga creciendo después del lanzamiento.</p></div>
+          <a href="#contacto" data-service="care">Mejoremos tu presencia <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
       <div class="tech-icons" aria-label="Tecnologías web"><span title="HTML5"><img src="assets/html5.svg" alt="HTML5"></span><span title="CSS"><img src="assets/css.svg" alt="CSS"></span><span title="JavaScript"><img src="assets/javascript.svg" alt="JavaScript"></span><span title="Git"><img src="assets/git.svg" alt="Git"></span><span title="Cloudflare"><img src="assets/cloudflare.svg" alt="Cloudflare"></span></div>
     </section>
@@ -76,13 +105,20 @@
       </div>
 
       <article class="project nutrivia-project">
-        <a class="project-preview" href="https://nutrivia.aliciafasta-web.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Ver la página de Nutrivia">
-          <img class="project-screenshot" src="assets/nutrivia-homepage.jpg" width="1410" height="920" loading="lazy" alt="Captura real de Nutrivia: logo original, portada en español y fotografía de la Lic. Viannette Lima.">
-        </a>
+        <div class="project-showcase">
+          <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span>nutrivia.aliciafasta-web.workers.dev</span><span>↗</span></div>
+          <a class="project-preview" href="https://nutrivia.aliciafasta-web.workers.dev/" target="_blank" rel="noopener noreferrer" aria-label="Ver la página de Nutrivia">
+            <div class="preview-stage">
+              <img class="project-screenshot" src="assets/nutrivia-homepage.jpg" width="1410" height="920" loading="lazy" alt="Captura real de Nutrivia: logo original, portada en español y fotografía de la Lic. Viannette Lima.">
+              <iframe class="live-preview" data-src="https://nutrivia.aliciafasta-web.workers.dev/" title="Portada en vivo de Nutrivia, en español" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe>
+            </div>
+          </a>
+          <p class="preview-note"><span class="live-indicator" aria-hidden="true"></span><span class="preview-state">Vista de Nutrivia en español</span><a href="https://nutrivia.aliciafasta-web.workers.dev/" target="_blank" rel="noopener noreferrer">Explorar sitio <span aria-hidden="true">↗</span></a></p>
+        </div>
         <div class="project-copy">
           <h3>Nutrivia</h3>
           <p class="project-summary">Sitio de nutrición y bienestar de la Lic. Viannette Lima. Reúne orientación nutricional, charlas, contenidos de bienestar y un catálogo de productos en una experiencia cálida y fácil de explorar.</p>
-          <p class="project-tech">Sitio web · Catálogo · Blog · Diseño responsive</p>
+          <div class="project-details"><div><span>El proyecto</span><p>Diseño y desarrollo de una web adaptable con servicios, catálogo de productos y contenidos de bienestar.</p></div><div><span>La experiencia</span><p>Una identidad cálida, información organizada y acceso directo a la profesional desde cualquier pantalla.</p></div></div>
           <div class="project-actions">
             <a class="project-link" href="https://nutrivia.aliciafasta-web.workers.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
             <a class="project-link secondary" href="#contacto">Crear algo así <span aria-hidden="true">↗</span></a>
@@ -95,13 +131,15 @@
     <section class="contact" id="contacto" aria-labelledby="contact-title">
       <div class="contact-orb" aria-hidden="true"></div>
       <p class="contact-label">Tu próximo proyecto</p>
-      <div class="contact-layout"><div><h2 id="contact-title">¿Tienes una idea?<br><span>Hagámosla visible.</span></h2><p>Cada gran página comienza con una buena idea. Prepara la tuya mientras habilitamos nuestros canales de contacto.</p></div>
+      <div class="contact-layout"><div><h2 id="contact-title">Tu siguiente web<br><span>empieza aquí.</span></h2><p>Tu negocio, tus objetivos y lo que imaginas. Dale forma a tu proyecto en unos minutos y guarda un resumen para el siguiente paso.</p><div class="contact-path"><span>Una idea clara.</span><span>Un diseño con intención.</span><span>Una web que evoluciona.</span></div><p class="contact-availability">Correo y redes próximamente.</p></div>
         <form id="contact-form" novalidate>
-          <p class="brief-note">Prepara tu idea. Este borrador se descarga en tu dispositivo; no se envía.</p>
+          <h3 class="brief-title">Cuéntanos lo que imaginas.</h3>
+          <label>¿Qué necesitas?<select name="servicio"><option value="website">Una nueva página web</option><option value="catalog">Un catálogo o tienda</option><option value="care">Mejorar una web existente</option><option value="explore">Todavía lo estoy explorando</option></select></label>
           <label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
           <label>Correo<input name="correo" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
           <label>Cuéntame de tu idea<textarea name="mensaje" required placeholder="Quiero una página para…"></textarea></label>
-          <button type="submit">Descargar borrador</button>
+          <button type="submit">Guardar mi idea <span aria-hidden="true">↓</span></button>
+          <p class="brief-note">Descarga un resumen en tu dispositivo. Este formulario no envía mensajes.</p>
           <p class="form-status" aria-live="polite"></p>
         </form>
       </div>
@@ -110,6 +148,6 @@
 
   <footer><a class="brand" href="#inicio"><img class="brand-symbol" src="assets/trazora-mark.svg" width="30" height="30" alt=""><span class="brand-wordmark">TRAZORA<span class="brand-dot">.</span><small>WEB STUDIO</small></span></a><p>Diseño y desarrollo web · Panamá</p><a href="#inicio">Volver arriba ↑</a></footer>
   <script src="visuals.js?v=9"></script>
-  <script src="script.js?v=dark-9"></script>
+  <script src="script.js?v=dark-10"></script>
 </body>
 </html>

@@ -1,8 +1,10 @@
 # Portafolio de desarrollo web
 
-Página estática de Trazora Web Studio con diseño oscuro, inglés por defecto, selector de español y Nutrivia como proyecto destacado. Los estilos actuales están en `studio.css` y `atom.css`.
+Página estática de Trazora Web Studio con diseño oscuro, inglés por defecto, selector de español y Nutrivia como proyecto destacado. Los estilos actuales están en `studio.css`, `atom.css` y `refinements.css`.
 
-La imagen de Nutrivia es una captura de su portada publicada, con logo y contenido original en español. Se mantiene sin traducción al cambiar el idioma del portafolio.
+Nutrivia se carga desde su URL pública en un iframe de vista previa al acercarse a la sección. Muestra la versión publicada en español y se vuelve a consultar al recargar el portafolio; no hay que volver a capturar manualmente cada mejora. La captura original aparece durante la carga y si JavaScript está desactivado. La integración depende de que Nutrivia siga permitiendo el contenido embebido. La vista se abre con un enlace en una pestaña propia para interactuar con el sitio.
+
+Los servicios tienen enlaces que preseleccionan el tipo de proyecto en el formulario. El resumen descargado incluye ese servicio. La ilustración de interfaces y los iconos son SVG originales incluidos en la página. En móvil, el átomo se coloca completo bajo el contenido de la portada.
 
 `visuals.js` dibuja las partículas y el átomo con perspectiva, oclusión y estelas. Usa un solo ciclo limitado a 30 fps, adapta la resolución y detiene el dibujo cuando la portada no es visible. No utiliza librerías gráficas externas.
 
