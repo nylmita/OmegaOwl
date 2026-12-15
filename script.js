@@ -1,37 +1,5 @@
 const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('nav');
-const canvas = document.querySelector('#particles');
-const ctx = canvas.getContext('2d');
-let particles = [], width = 0, height = 0, frame, lastFrame = 0;
-// The site's requested presentation starts with motion enabled, without a toggle.
-const motionPaused = false;
-function resizeParticles() {
-  const rect = canvas.getBoundingClientRect();
-  width = rect.width; height = rect.height;
-  const ratio = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = width * ratio; canvas.height = height * ratio;
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  particles = Array.from({length: Math.min(220, Math.floor(width * height / 3400))}, () => ({x:Math.random()*width,y:Math.random()*height,r:.7+Math.random()*1.6,v:.4+Math.random()*.8}));
-}
-function drawParticles(timestamp = 0) {
-  const elapsed = lastFrame ? Math.min((timestamp - lastFrame) / 16.667, 2) : 1;
-  lastFrame = timestamp;
-  ctx.clearRect(0, 0, width, height);
-  for (const p of particles) {
-    ctx.beginPath(); ctx.fillStyle = 'rgba(240,190,209,.6)';
-    ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
-    if (!motionPaused && !document.hidden) {p.y -= p.v * .5 * elapsed; if(p.y < -3) p.y = height + 3;}
-  }
-  if (!motionPaused && !document.hidden) frame = requestAnimationFrame(drawParticles);
-}
-function resetParticles(){ cancelAnimationFrame(frame); resizeParticles(); drawParticles(); }
-window.addEventListener('resize', resetParticles);
-function updateMotion(){
-  document.body.classList.toggle('motion-paused',motionPaused);
-  document.body.classList.toggle('motion-enabled',!motionPaused);
-}
-document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);drawParticles()});
-resetParticles();
 const navLinks = [...document.querySelectorAll('#menu a')];
 const sections = [document.querySelector('.hero'), ...['sobre-mi', 'proyectos', 'contacto'].map(id => document.getElementById(id))];
 const observer = new IntersectionObserver(entries => {
@@ -76,7 +44,7 @@ const translations = {
   'Cada gran página comienza con una buena idea. Prepara la tuya mientras habilitamos nuestros canales de contacto.':'Every great website starts with a good idea. Shape yours while we set up our contact channels.',
   'Saltar al contenido':'Skip to content','Inicio':'Home','Sobre mí':'About','Proyectos':'Projects','Contacto':'Contact','Servicios':'Services','Productos':'Products',
   'Creo sitios web':'We create websites','que se sienten':'that feel','hechos para ti.':'made for you.',
-  'Creamos páginas web para dar presencia a tu negocio y te acompañamos con el seguimiento de su visibilidad en buscadores.':'We create websites that give your business a place online and help you monitor its search visibility.',
+  'Diseño y desarrollo web para negocios en Panamá y más allá. Páginas adaptables, catálogos y seguimiento SEO para cuidar tu presencia digital.':'Web design and development for businesses in Panama and beyond. Responsive websites, catalogs and SEO monitoring for a thoughtful online presence.',
   'Ver mis trabajos':'View our work','DESLIZA PARA CONOCER MÁS':'SCROLL TO EXPLORE',
   'Diseño páginas que se ven bien y funcionan':'We create websites that look great and work','en cualquier dispositivo.':'on every device.',
   'Trabajo desde la primera idea hasta una página lista para compartir. Cada proyecto busca explicar lo importante con orden, personalidad y una experiencia cómoda desde computadora o celular.':'From the first idea to launch, we create clear, distinctive websites that are easy to use on any screen.',
@@ -93,7 +61,8 @@ while(walker.nextNode()){const node=walker.currentNode;const key=node.textConten
 const languageButton=document.querySelector('#language-toggle');
 function setLanguage(language){
  document.documentElement.lang=language;
- document.title=language==='en'?'Trazora Web Studio — Web development':'Trazora Web Studio — Desarrollo web';
+ document.title=language==='en'?'Trazora Web Studio — Web Design & SEO in Panama':'Trazora Web Studio — Diseño web y SEO en Panamá';
+ document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore Trazora Web Studio and our Nutrivia project.':'Diseño web, desarrollo adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce Trazora Web Studio y nuestro proyecto Nutrivia.';
  document.querySelector('#menu').setAttribute('aria-label',language==='en'?'Main navigation':'Navegación principal');
  document.querySelector('.skills-list').setAttribute('aria-label',language==='en'?'Services':'Servicios');
  document.querySelector('.tech-icons').setAttribute('aria-label',language==='en'?'Web technologies':'Tecnologías web');
@@ -107,7 +76,6 @@ function setLanguage(language){
  document.querySelector('[name="mensaje"]').placeholder=language==='en'?'I need a website for…':'Quiero una página para…';
  document.querySelector('[name="correo"]').placeholder=language==='en'?'you@example.com':'tu@correo.com';
  document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'Trazora Web Studio, home':'Trazora Web Studio, inicio');
- updateMotion();
  status.textContent='';
 }
 languageButton.addEventListener('click',()=>setLanguage(document.documentElement.lang==='en'?'es':'en'));

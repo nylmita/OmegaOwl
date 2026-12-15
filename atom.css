@@ -1,24 +1,17 @@
-/* Pearl nucleus, three orbital planes and continuous electron paths. */
+/* Trazora identity and responsive canvas sculpture. */
+.hero-sculpture{opacity:1;animation:none;transform:none;pointer-events:none;width:390px;height:390px;right:5.5%;top:28%}
+#atom-canvas{display:block;width:100%;height:100%}
+.hero.visuals-idle .orb,.hero.visuals-idle .primary-action span,.hero.visuals-idle .scroll-note:before{animation-play-state:paused}
+#particles{opacity:.8}
+@media(min-width:1500px){.hero-sculpture{width:460px;height:460px;right:10%}}
+@media(min-width:601px) and (max-width:1000px){.hero-sculpture{right:-100px;opacity:.6}}
 .brand-symbol{width:38px;height:38px;flex-shrink:0}.brand-wordmark{line-height:1.05}.brand-wordmark small{display:block;font-family:'DM Sans',sans-serif;font-size:8px;font-weight:400;letter-spacing:.25em;color:var(--muted);margin-top:6px}.brand{gap:11px}footer .brand-symbol{width:30px;height:30px}footer .brand-wordmark small{font-size:7px;margin-top:5px}
 .project-preview{display:block;background:#f8f7f2}.project-screenshot{width:100%;height:auto;display:block}
 @media(max-width:600px){.header .brand-symbol{width:30px;height:30px}.header .brand-wordmark small{font-size:7px;margin-top:4px}.header>.brand{font-size:18px}}
-.hero-sculpture{opacity:.9;animation:atomFloat 16s ease-in-out infinite;pointer-events:none}
-.hero-sculpture span{--orbit:#abd8de;--angle:-35deg;border-color:color-mix(in srgb,var(--orbit) 45%,transparent);transform:rotate(var(--angle)) scaleX(.46);box-shadow:0 0 22px #abd8de09,inset 0 0 20px #abd8de09}
-.hero-sculpture span:nth-child(2){--orbit:#bba9ec;--angle:25deg;transform:rotate(var(--angle)) scaleX(.46)}
-.hero-sculpture span:nth-child(3){--orbit:#e8c9a7;--angle:85deg;transform:rotate(var(--angle)) scaleX(.46)}
-.hero-sculpture b{position:absolute;inset:0;border-radius:50%;animation:electronOrbit 12s linear infinite}
-.hero-sculpture span:nth-child(2) b{animation-duration:16s;animation-delay:-6s;animation-direction:reverse}
-.hero-sculpture span:nth-child(3) b{animation-duration:20s;animation-delay:-12s}
-.hero-sculpture b:before{content:'';position:absolute;left:50%;top:0;width:10px;height:10px;margin:-5px;border-radius:50%;background:#f8f3ed;box-shadow:0 0 10px 3px var(--orbit),0 0 28px var(--orbit)}
-.hero-sculpture i{inset:25%;background:radial-gradient(circle at 31% 25%,#fff1df 0%,#b6cbd6 18%,#8e7da8 37%,#623044 62%,#1b1426 87%);box-shadow:inset -12px -14px 26px #130d20aa,inset 3px 3px 14px #f3dfd47a,0 0 75px #8fa7df25;animation:pearlBreath 9s ease-in-out infinite alternate}
-.hero-sculpture i:after{content:'';position:absolute;inset:5%;border-radius:50%;border-top:1px solid #fff7;border-left:1px solid #fff2;transform:rotate(-25deg)}
 .orb-two{background:#335568;opacity:.23}.orb-one{opacity:.43}
 #language-toggle{display:grid;place-items:center;min-width:44px;min-height:44px;padding:10px;flex-shrink:0}
 #language-toggle img{width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px #ffffff24}
 .about-content>*,.project>*,.contact-layout>*{min-width:0}
-@keyframes electronOrbit{to{transform:rotate(360deg)}}
-@keyframes atomFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-15px) rotate(8deg)}}
-@keyframes pearlBreath{to{box-shadow:inset -12px -14px 26px #130d20aa,inset 3px 3px 14px #f3dfd47a,0 0 95px #b9a1d938;transform:scale(1.035)}}
 @media(min-width:601px) and (max-width:1000px){.hero h1{font-size:clamp(52px,8.2vw,76px)}.project{grid-template-columns:1fr;gap:35px}.project-preview{max-width:620px}.project-copy{max-width:620px}.preview-inner strong{font-size:32px}.contact-layout{gap:32px}}
-@media(max-width:600px){.hero-sculpture{opacity:.48;right:-120px}.orb-one{opacity:.55}#language-toggle{top:9px}.hero-secondary{line-height:2}.hero h1{font-size:clamp(39px,11.3vw,67px)}.preview-inner strong{font-size:clamp(23px,7vw,29px)}}
+@media(max-width:600px){.hero-sculpture{width:280px;height:280px;opacity:.52;right:-115px;top:25%}.orb-one{opacity:.55}#language-toggle{top:9px}.hero-secondary{line-height:2}.hero h1{font-size:clamp(39px,11.3vw,67px)}.preview-inner strong{font-size:clamp(23px,7vw,29px)}}
 @media(max-width:360px){.hero-secondary{margin:18px 0 0;display:table}.intro{letter-spacing:.045em;font-size:8px}.contact h2{font-size:39px}}

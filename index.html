@@ -5,13 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Trazora Web Studio — distinctive websites, responsive development and SEO monitoring. Based in Panama.">
   <meta name="theme-color" content="#100d10">
-  <title>Trazora Web Studio — Desarrollo web</title>
+  <title>Trazora Web Studio — Web Design & SEO in Panama</title>
+  <link rel="canonical" href="https://javier-web-portfolio.aliciafasta-web.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trazora Web Studio">
+  <meta property="og:title" content="Trazora Web Studio — Websites made for you">
+  <meta property="og:description" content="Web design, responsive development and SEO monitoring. Discover our work and shape your next website with Trazora, based in Panama.">
+  <meta property="og:url" content="https://javier-web-portfolio.aliciafasta-web.workers.dev/">
+  <meta property="og:image" content="https://javier-web-portfolio.aliciafasta-web.workers.dev/assets/trazora-preview.jpg">
+  <meta property="og:image:width" content="1425">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Trazora Web Studio: dark website design with a luminous atom.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/trazora-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="studio.css?v=8">
-  <link rel="stylesheet" href="atom.css?v=8">
+  <link rel="stylesheet" href="studio.css?v=9">
+  <link rel="stylesheet" href="atom.css?v=9">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -36,11 +47,11 @@
       <div class="hero-copy">
         <p class="intro">Diseño, desarrollo y presencia digital.</p>
         <h1 id="hero-title">Creo sitios web<br>que se sienten<br><span>hechos para ti.</span></h1>
-        <p class="hero-text">Creamos páginas web para dar presencia a tu negocio y te acompañamos con el seguimiento de su visibilidad en buscadores.</p>
+        <p class="hero-text">Diseño y desarrollo web para negocios en Panamá y más allá. Páginas adaptables, catálogos y seguimiento SEO para cuidar tu presencia digital.</p>
         <a class="primary-action" href="#proyectos">Ver mis trabajos <span aria-hidden="true">✦</span></a>
         <a class="hero-secondary" href="#sobre-mi">Explora los servicios</a>
       </div>
-      <div class="hero-sculpture" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><i></i></div>
+      <div class="hero-sculpture" aria-hidden="true"><canvas id="atom-canvas" width="420" height="420"></canvas></div>
       <p class="scroll-note" aria-hidden="true">DESLIZA PARA CONOCER MÁS</p>
     </section>
 
@@ -69,7 +80,6 @@
           <img class="project-screenshot" src="assets/nutrivia-homepage.jpg" width="1410" height="920" loading="lazy" alt="Captura real de Nutrivia: logo original, portada en español y fotografía de la Lic. Viannette Lima.">
         </a>
         <div class="project-copy">
-          <p class="project-number">PROYECTO 01</p>
           <h3>Nutrivia</h3>
           <p class="project-summary">Sitio de nutrición y bienestar de la Lic. Viannette Lima. Reúne orientación nutricional, charlas, contenidos de bienestar y un catálogo de productos en una experiencia cálida y fácil de explorar.</p>
           <p class="project-tech">Sitio web · Catálogo · Blog · Diseño responsive</p>
@@ -80,15 +90,6 @@
         </div>
       </article>
 
-      <article class="project project-placeholder">
-        <div class="project-placeholder-art" aria-hidden="true"><span>PRÓXIMO</span><b>+</b></div>
-        <div class="project-copy">
-          <p class="project-number">PRÓXIMO PROYECTO</p>
-          <h3>Tu idea puede estar aquí.</h3>
-          <p class="project-summary">Una página para mostrar tu negocio, tus servicios o tus productos con una identidad propia.</p>
-          <a class="project-link" href="#contacto">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
     </section>
 
     <section class="contact" id="contacto" aria-labelledby="contact-title">
@@ -108,6 +109,7 @@
   </main>
 
   <footer><a class="brand" href="#inicio"><img class="brand-symbol" src="assets/trazora-mark.svg" width="30" height="30" alt=""><span class="brand-wordmark">TRAZORA<span class="brand-dot">.</span><small>WEB STUDIO</small></span></a><p>Diseño y desarrollo web · Panamá</p><a href="#inicio">Volver arriba ↑</a></footer>
-  <script src="script.js?v=dark-8"></script>
+  <script src="visuals.js?v=9"></script>
+  <script src="script.js?v=dark-9"></script>
 </body>
 </html>

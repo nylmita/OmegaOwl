@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://javier-web-portfolio.aliciafasta-web.workers.dev/sitemap.xml
