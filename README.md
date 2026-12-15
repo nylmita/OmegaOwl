@@ -2,7 +2,7 @@
 
 Página estática de Vértice Studio con diseño oscuro, inglés por defecto, selector de español y Nutrivia como proyecto destacado. Los estilos actuales están en `studio.css`.
 
-Las animaciones respetan la preferencia de movimiento reducido del dispositivo. El átomo combina un núcleo nacarado y tres órbitas con electrones. El selector de idioma muestra banderas SVG de España y Estados Unidos. El formulario descarga un borrador local; no envía correos ni guarda datos en un servidor.
+Por decisión del propietario, las animaciones comienzan automáticamente incluso con movimiento reducido, sin botón de pausa. Las partículas se suspenden cuando la pestaña no está visible. El átomo combina un núcleo nacarado y tres órbitas con electrones. El selector de idioma muestra banderas SVG de España y Estados Unidos. El formulario descarga un borrador local; no envía correos ni guarda datos en un servidor.
 
 ## Datos pendientes de personalizar
 

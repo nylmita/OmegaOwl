@@ -19,4 +19,3 @@
 @media(min-width:601px) and (max-width:1000px){.hero h1{font-size:clamp(52px,8.2vw,76px)}.project{grid-template-columns:1fr;gap:35px}.project-preview{max-width:620px}.project-copy{max-width:620px}.preview-inner strong{font-size:32px}.contact-layout{gap:32px}}
 @media(max-width:600px){.hero-sculpture{opacity:.48;right:-120px}.orb-one{opacity:.55}#language-toggle{top:9px}.hero-secondary{line-height:2}.hero h1{font-size:clamp(39px,11.3vw,67px)}.preview-inner strong{font-size:clamp(23px,7vw,29px)}}
 @media(max-width:360px){.hero-secondary{margin:18px 0 0;display:table}.intro{letter-spacing:.045em;font-size:8px}.contact h2{font-size:39px}}
-@media(prefers-reduced-motion:reduce){.hero-sculpture,.hero-sculpture b,.hero-sculpture i{animation:none!important}}

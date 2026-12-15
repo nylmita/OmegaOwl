@@ -2,9 +2,9 @@ const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('nav');
 const canvas = document.querySelector('#particles');
 const ctx = canvas.getContext('2d');
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 let particles = [], width = 0, height = 0, frame, lastFrame = 0;
-let motionPaused = reduced.matches;
+// The site's requested presentation starts with motion enabled, without a toggle.
+const motionPaused = false;
 function resizeParticles() {
   const rect = canvas.getBoundingClientRect();
   width = rect.width; height = rect.height;
@@ -30,7 +30,6 @@ function updateMotion(){
   document.body.classList.toggle('motion-paused',motionPaused);
   document.body.classList.toggle('motion-enabled',!motionPaused);
 }
-reduced.addEventListener('change',()=>{motionPaused=reduced.matches;updateMotion();resetParticles()});
 document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);drawParticles()});
 resetParticles();
 const navLinks = [...document.querySelectorAll('#menu a')];
