@@ -9,7 +9,7 @@ Sitio de diseño y desarrollo web de Javier Fasta. Marca OmegaOwl con el emblema
 - Nutrivia con captura ligera inicial y visor ampliable. El sitio en vivo, siempre en español, se carga solo al pulsar el botón correspondiente. Depende de que Nutrivia siga permitiendo el contenido embebido.
 - Formulario que prepara una consulta para revisión, genera el enlace de WhatsApp y permite descargar el resumen. No envía mensajes automáticamente ni guarda consultas en un servidor. Al editar datos o cambiar idioma, se descarta el enlace anterior.
 - Correo e Instagram personales autorizados por el propietario. El botón flotante de WhatsApp aparece solo cuando contacto o el pie son visibles. El número no se imprime como texto.
-- Animaciones automáticas solicitadas por el propietario. Un solo ciclo de canvas limitado a 30 fps; el dibujo se detiene cuando la portada deja de verse. Los movimientos de Nutrivia se detienen fuera de pantalla.
+- Animaciones automáticas solicitadas por el propietario. El búho original de ojos dorados parpadea, sigue suavemente el puntero y aparece y se oculta entre sombras en un ciclo de 22 segundos. Comparte canvas con el átomo; toda la escena y las partículas usan un solo ciclo limitado a 30 fps, que se detiene cuando la portada deja de verse o la pestaña queda oculta. Los movimientos de Nutrivia se detienen fuera de pantalla.
 
 ## Archivos
 
