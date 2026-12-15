@@ -10,13 +10,13 @@ function resizeParticles() {
   const ratio = Math.min(devicePixelRatio || 1, 2);
   canvas.width = width * ratio; canvas.height = height * ratio;
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  particles = Array.from({length: Math.min(130, Math.floor(width * height / 6500))}, () => ({x:Math.random()*width,y:Math.random()*height,r:.5+Math.random()*1.4,v:.1+Math.random()*.3}));
+  particles = Array.from({length: Math.min(220, Math.floor(width * height / 3400))}, () => ({x:Math.random()*width,y:Math.random()*height,r:.7+Math.random()*1.6,v:.4+Math.random()*.8}));
 }
 function drawParticles() {
   ctx.clearRect(0, 0, width, height);
   const dark = matchMedia('(max-width: 720px)').matches;
   for (const p of particles) {
-    ctx.beginPath(); ctx.fillStyle = dark ? 'rgba(255,255,255,.7)' : 'rgba(77,57,137,.38)';
+    ctx.beginPath(); ctx.fillStyle = dark ? 'rgba(255,255,255,.8)' : 'rgba(102,30,61,.55)';
     ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
     if (!reduced.matches) {p.y -= p.v; if(p.y < -3) p.y = height + 3;}
   }
