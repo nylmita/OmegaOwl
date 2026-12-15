@@ -6,7 +6,7 @@ Nutrivia se carga desde su URL pública en un iframe de vista previa al acercars
 
 Los servicios tienen enlaces que preseleccionan el tipo de proyecto en el formulario. El resumen descargado incluye ese servicio. La sección de servicios usa texto sin la ilustración de pantallas descartada. Nutrivia se presenta con texto y vista de la web en dos columnas, con formas orgánicas animadas detrás; el movimiento se pausa fuera de pantalla. En móvil, el proyecto se apila y el átomo se coloca completo bajo el contenido de la portada.
 
-El pie incluye enlaces directos al correo y al Instagram personales autorizados por el propietario, GitHub y WhatsApp. WhatsApp también tiene un botón flotante con solo el logo; el número no aparece como texto visible. No requiere plugins externos ni trackers. El formulario sigue descargando un resumen local, mientras que el correo y WhatsApp abren sus aplicaciones para conversar.
+El pie incluye enlaces directos al correo y al Instagram personales autorizados por el propietario, GitHub y WhatsApp, con sus nombres debajo de los iconos. El bloque de contacto destaca solo el correo en un tamaño mayor. WhatsApp también tiene un botón flotante con solo el logo que aparece mientras contacto o el pie son visibles; el número no aparece como texto visible. No requiere plugins externos ni trackers. El formulario sigue descargando un resumen local, mientras que el correo y WhatsApp abren sus aplicaciones para conversar.
 
 `visuals.js` dibuja las partículas y el átomo con perspectiva, oclusión y estelas. Usa un solo ciclo limitado a 30 fps, adapta la resolución y detiene el dibujo cuando la portada no es visible. No utiliza librerías gráficas externas.
 

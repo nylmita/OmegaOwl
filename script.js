@@ -141,6 +141,19 @@ const projectMotionObserver=new IntersectionObserver(entries=>{
 },{rootMargin:'100px'});
 projectMotionObserver.observe(document.querySelector('.nutrivia-project'));
 
+// Keep the floating contact shortcut out of the hero, services and project.
+const floatingWhatsapp=document.querySelector('.whatsapp-float');
+const visibleContactAreas=new Set();
+const contactShortcutObserver=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(entry.isIntersecting)visibleContactAreas.add(entry.target);
+  else visibleContactAreas.delete(entry.target);
+ }
+ floatingWhatsapp.hidden=visibleContactAreas.size===0;
+},{threshold:0});
+contactShortcutObserver.observe(document.querySelector('#contacto'));
+contactShortcutObserver.observe(document.querySelector('.studio-footer'));
+
 const revealTargets=document.querySelectorAll('.about-content,.tech-icons,.project,.contact-layout');
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');revealObserver.unobserve(entry.target)}}),{threshold:.08});
 revealTargets.forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)});
