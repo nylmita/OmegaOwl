@@ -1,4 +1,4 @@
-/* OmegaOwn: a more personal introduction and a direct route to a conversation. */
+/* OmegaOwl: a more personal introduction and a direct route to a conversation. */
 .brand-symbol{width:46px;height:46px;border-radius:9px;object-fit:contain}.brand-wordmark{font-size:23px;font-weight:500;letter-spacing:-.025em}.brand-wordmark small{letter-spacing:.23em}footer .brand-symbol{width:38px;height:38px}footer .brand-wordmark{font-size:20px}
 @media(max-width:600px){.header .brand-symbol{width:37px;height:37px}.header .brand-wordmark{font-size:20px}}
 .personal{display:grid;grid-template-columns:.9fr 1.1fr;gap:85px;align-items:start;border-bottom:1px solid var(--line);background:#141015}

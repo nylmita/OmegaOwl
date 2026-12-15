@@ -1,6 +1,6 @@
-# OmegaOwn
+# OmegaOwl
 
-Sitio de diseño y desarrollo web de Javier Fasta. Marca OmegaOwn con el emblema C aprobado: un búho con silueta de omega. Sitio público: https://omegaown.pages.dev/. Repositorio: https://github.com/nylmita/OmegaOwn.
+Sitio de diseño y desarrollo web de Javier Fasta. Marca OmegaOwl con el emblema C aprobado: un búho con silueta de omega. Sitio público: https://omegaowl.pages.dev/. Repositorio: https://github.com/nylmita/OmegaOwl.
 
 ## Experiencia
 
@@ -25,7 +25,7 @@ Ejecutar `python -m http.server 4175 --bind 127.0.0.1` y abrir http://127.0.0.1:
 
 1. `powershell -NoProfile -File ./build.ps1`
 2. `npx wrangler whoami`
-3. `npx wrangler pages deploy .deploy --project-name omegaown --branch main`
+3. `npx wrangler pages deploy .deploy --project-name omegaowl --branch main`
 
 `build.ps1` copia solo los archivos públicos a `.deploy/`. La carpeta resultante está excluida de Git. El proyecto Pages ya existe, por lo que no se necesita crear uno en cada publicación.
 

@@ -51,8 +51,8 @@ form.addEventListener('submit',event=>{
 });
 document.querySelector('#download-brief').addEventListener('click',()=>{
  const brief=readBrief();if(!brief)return;
- const url=URL.createObjectURL(new Blob(['OMEGAOWN\n\n'+brief],{type:'text/plain;charset=utf-8'}));
- const link=document.createElement('a');link.href=url;link.download='omegaown-project-brief.txt';
+ const url=URL.createObjectURL(new Blob(['OMEGAOWL\n\n'+brief],{type:'text/plain;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='omegaowl-project-brief.txt';
  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
@@ -98,9 +98,9 @@ Object.assign(translations,{
  'Descarga un resumen en tu dispositivo. Este formulario no envía mensajes.':'Download a brief to your device. This form does not send messages.'
 });
 Object.assign(translations,{
- 'Detrás de OmegaOwn':'Behind OmegaOwn','Hola, ¿qué tal?':'Hi there!','Soy Javier.':'I’m Javier.',
+ 'Detrás de OmegaOwl':'Behind OmegaOwl','Hola, ¿qué tal?':'Hi there!','Soy Javier.':'I’m Javier.',
  'Hablemos de tu idea':'Let’s talk about your idea',
- 'Soy desarrollador de páginas web y la persona detrás de OmegaOwn.':'I’m a web developer and the person behind OmegaOwn.',
+ 'Soy desarrollador de páginas web y la persona detrás de OmegaOwl.':'I’m a web developer and the person behind OmegaOwl.',
  'Me gusta dar forma a ideas y convertirlas en páginas claras, atractivas y cómodas de usar. Busco que cada proyecto refleje la personalidad de quien está detrás y ayude a presentar lo que ofrece.':'I enjoy shaping ideas into clear, engaging websites that feel easy to use. I want each project to reflect the personality behind it and help people understand what it offers.',
  'Mi enfoque reúne diseño, desarrollo y mejora continua: escuchar lo que necesitas, cuidar los detalles y construir una presencia digital que pueda evolucionar contigo.':'My approach brings together design, development and ongoing improvement: listening to what you need, caring about the details and building a digital presence that can evolve with you.',
  'Así damos forma a tu web.':'How we shape your website.',
@@ -120,11 +120,11 @@ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{accep
 while(walker.nextNode()){const node=walker.currentNode;const key=node.textContent.trim();if(translations[key]) textNodes.push({node,spanish:node.textContent,english:node.textContent.replace(key,translations[key])});}
 const languageButton=document.querySelector('#language-toggle');
 function setLanguage(language,remember=false){
- if(remember){try{localStorage.setItem('omegaown-language',language)}catch{}}
+ if(remember){try{localStorage.setItem('omegaowl-language',language)}catch{}}
  resetConsultation();
  document.documentElement.lang=language;
- document.title=language==='en'?'OmegaOwn — Web Design & SEO in Panama':'OmegaOwn — Diseño web y SEO en Panamá';
- document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore OmegaOwn and our Nutrivia project.':'Diseño web, desarrollo adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce OmegaOwn y nuestro proyecto Nutrivia.';
+ document.title=language==='en'?'OmegaOwl — Web Design & SEO in Panama':'OmegaOwl — Diseño web y SEO en Panamá';
+ document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore OmegaOwl and our Nutrivia project.':'Diseño web, desarrollo adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce OmegaOwl y nuestro proyecto Nutrivia.';
  document.querySelector('#menu').setAttribute('aria-label',language==='en'?'Main navigation':'Navegación principal');
  document.querySelector('.service-list').setAttribute('aria-label',language==='en'?'Services':'Servicios');
  document.querySelector('.tech-icons').setAttribute('aria-label',language==='en'?'Web technologies':'Tecnologías web');
@@ -137,8 +137,8 @@ function setLanguage(language,remember=false){
  document.querySelector('[name="nombre"]').placeholder=language==='en'?'Your name':'Tu nombre';
  document.querySelector('[name="mensaje"]').placeholder=language==='en'?'I need a website for…':'Quiero una página para…';
  document.querySelector('[name="correo"]').placeholder=language==='en'?'you@example.com':'tu@correo.com';
- document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'OmegaOwn, home':'OmegaOwn, inicio');
- document.querySelector('.footer-icon[href^="mailto:"]').setAttribute('aria-label',language==='en'?'Email OmegaOwn':'Enviar correo a OmegaOwn');
+ document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'OmegaOwl, home':'OmegaOwl, inicio');
+ document.querySelector('.footer-icon[href^="mailto:"]').setAttribute('aria-label',language==='en'?'Email OmegaOwl':'Enviar correo a OmegaOwl');
  document.querySelector('.footer-icon[href^="https://www.instagram"]').setAttribute('aria-label',language==='en'?'Javier’s Instagram':'Instagram de Javier');
  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link=>link.setAttribute('aria-label',language==='en'?'Chat on WhatsApp':'Conversar por WhatsApp'));
  document.querySelector('#preview-open').setAttribute('aria-label',language==='en'?'Expand Nutrivia preview':'Ampliar la vista de Nutrivia');
@@ -148,7 +148,7 @@ function setLanguage(language,remember=false){
 }
 languageButton.addEventListener('click',()=>setLanguage(document.documentElement.lang==='en'?'es':'en',true));
 let initialLanguage='en';
-try{const saved=localStorage.getItem('omegaown-language');if(saved==='es'||saved==='en')initialLanguage=saved}catch{}
+try{const saved=localStorage.getItem('omegaowl-language');if(saved==='es'||saved==='en')initialLanguage=saved}catch{}
 setLanguage(initialLanguage);
 
 document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{

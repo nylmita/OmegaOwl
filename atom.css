@@ -1,4 +1,4 @@
-/* OmegaOwn identity and responsive canvas sculpture. */
+/* OmegaOwl identity and responsive canvas sculpture. */
 .hero-sculpture{opacity:1;animation:none;transform:none;pointer-events:none;width:390px;height:390px;right:5.5%;top:28%}
 #atom-canvas{display:block;width:100%;height:100%}
 .hero.visuals-idle .orb,.hero.visuals-idle .primary-action span,.hero.visuals-idle .scroll-note:before{animation-play-state:paused}
