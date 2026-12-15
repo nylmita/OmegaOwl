@@ -57,6 +57,8 @@ const translations = {
   'Nombre':'Name','Correo':'Email','Cuéntame de tu idea':'Tell us about your idea','Preparar mensaje':'Prepare message','Diseño y desarrollo web · Panamá':'Web design & development · Panama','Volver arriba ↑':'Back to top ↑'
 };
 Object.assign(translations,{
+ 'Sitio de nutrición y bienestar de la Lic. Viannette Lima. Servicios, catálogo de productos y contenidos en español, con una identidad cálida y cercana.':'A nutrition and wellness website for Viannette Lima. Services, a product catalog and Spanish-language content with a welcoming, personal identity.',
+ 'Sobre el proyecto':'About the project','Tu proyecto':'Your project',
  'Encuentra lo que necesitas':'Find what you need',
  'Una página con identidad propia que explica tu negocio y guía a tus visitantes. Desde la primera idea hasta su publicación.':'A distinctive website that explains your business and guides your visitors. From the first idea to launch.',
  'Diseñemos tu web':'Let’s design your website','Catálogos y tiendas':'Catalogs & stores',
@@ -97,6 +99,9 @@ function setLanguage(language){
  document.querySelector('[name="mensaje"]').placeholder=language==='en'?'I need a website for…':'Quiero una página para…';
  document.querySelector('[name="correo"]').placeholder=language==='en'?'you@example.com':'tu@correo.com';
  document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'Trazora Web Studio, home':'Trazora Web Studio, inicio');
+ document.querySelector('.footer-icon[href^="mailto:"]').setAttribute('aria-label',language==='en'?'Email Trazora':'Enviar correo a Trazora');
+ document.querySelector('.footer-icon[href^="https://www.instagram"]').setAttribute('aria-label',language==='en'?'Javier’s Instagram':'Instagram de Javier');
+ document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link=>link.setAttribute('aria-label',language==='en'?'Chat on WhatsApp':'Conversar por WhatsApp'));
  updatePreviewLabel();
  status.textContent='';
 }
@@ -130,6 +135,11 @@ const liveObserver=new IntersectionObserver(entries=>{
  liveObserver.disconnect();
 },{rootMargin:'250px'});
 liveObserver.observe(stage);
+
+const projectMotionObserver=new IntersectionObserver(entries=>{
+ for(const entry of entries)entry.target.classList.toggle('project-in-view',entry.isIntersecting);
+},{rootMargin:'100px'});
+projectMotionObserver.observe(document.querySelector('.nutrivia-project'));
 
 const revealTargets=document.querySelectorAll('.about-content,.tech-icons,.project,.contact-layout');
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');revealObserver.unobserve(entry.target)}}),{threshold:.08});
