@@ -3,9 +3,8 @@ const menu = document.querySelector('nav');
 const canvas = document.querySelector('#particles');
 const ctx = canvas.getContext('2d');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-let particles = [], width = 0, height = 0, frame;
+let particles = [], width = 0, height = 0, frame, lastFrame = 0;
 let motionPaused = reduced.matches;
-const motionButton = document.querySelector('#motion-toggle');
 function resizeParticles() {
   const rect = canvas.getBoundingClientRect();
   width = rect.width; height = rect.height;
@@ -14,12 +13,14 @@ function resizeParticles() {
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   particles = Array.from({length: Math.min(220, Math.floor(width * height / 3400))}, () => ({x:Math.random()*width,y:Math.random()*height,r:.7+Math.random()*1.6,v:.4+Math.random()*.8}));
 }
-function drawParticles() {
+function drawParticles(timestamp = 0) {
+  const elapsed = lastFrame ? Math.min((timestamp - lastFrame) / 16.667, 2) : 1;
+  lastFrame = timestamp;
   ctx.clearRect(0, 0, width, height);
   for (const p of particles) {
     ctx.beginPath(); ctx.fillStyle = 'rgba(240,190,209,.6)';
     ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
-    if (!motionPaused && !document.hidden) {p.y -= p.v * .5; if(p.y < -3) p.y = height + 3;}
+    if (!motionPaused && !document.hidden) {p.y -= p.v * .5 * elapsed; if(p.y < -3) p.y = height + 3;}
   }
   if (!motionPaused && !document.hidden) frame = requestAnimationFrame(drawParticles);
 }
@@ -28,10 +29,7 @@ window.addEventListener('resize', resetParticles);
 function updateMotion(){
   document.body.classList.toggle('motion-paused',motionPaused);
   document.body.classList.toggle('motion-enabled',!motionPaused);
-  motionButton.setAttribute('aria-pressed',String(motionPaused));
-  motionButton.textContent=document.documentElement.lang==='en'?(motionPaused?'Resume motion':'Pause motion'):(motionPaused?'Activar movimiento':'Pausar movimiento');
 }
-motionButton.addEventListener('click',()=>{motionPaused=!motionPaused;updateMotion();cancelAnimationFrame(frame);drawParticles()});
 reduced.addEventListener('change',()=>{motionPaused=reduced.matches;updateMotion();resetParticles()});
 document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(frame);drawParticles()});
 resetParticles();
@@ -91,7 +89,7 @@ const translations = {
   'Nombre':'Name','Correo':'Email','Cuéntame de tu idea':'Tell us about your idea','Preparar mensaje':'Prepare message','Diseño y desarrollo web · Panamá':'Web design & development · Panama','Volver arriba ↑':'Back to top ↑'
 };
 const textNodes=[];
-const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement.closest('script,style,#language-toggle,#motion-toggle')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement.closest('script,style,#language-toggle')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
 while(walker.nextNode()){const node=walker.currentNode;const key=node.textContent.trim();if(translations[key]) textNodes.push({node,spanish:node.textContent,english:node.textContent.replace(key,translations[key])});}
 const languageButton=document.querySelector('#language-toggle');
 function setLanguage(language){
@@ -102,7 +100,8 @@ function setLanguage(language){
  document.querySelector('.tech-icons').setAttribute('aria-label',language==='en'?'Web technologies':'Tecnologías web');
  document.querySelector('.project-preview').setAttribute('aria-label',language==='en'?'Nutrivia project preview':'Vista previa de Nutrivia');
  for(const item of textNodes)item.node.textContent=language==='en'?item.english:item.spanish;
- languageButton.textContent=language==='en'?'ES':'EN';
+ languageButton.querySelector('img').src=language==='en'?'assets/flag-es.svg':'assets/flag-us.svg';
+ languageButton.title=language==='en'?'Español':'English';
  languageButton.setAttribute('aria-label',language==='en'?'Cambiar a español':'Switch to English');
  document.querySelector('[name="nombre"]').placeholder=language==='en'?'Your name':'Tu nombre';
  document.querySelector('[name="mensaje"]').placeholder=language==='en'?'I need a website for…':'Quiero una página para…';
