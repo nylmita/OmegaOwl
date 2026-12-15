@@ -1,5 +1,10 @@
 const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('nav');
+function updateMenuLabel(){
+ const en=document.documentElement.lang==='en';
+ const expanded=menuButton.getAttribute('aria-expanded')==='true';
+ menuButton.querySelector('.sr-only').textContent=en?(expanded?'Close menu':'Open menu'):(expanded?'Cerrar menú':'Abrir menú');
+}
 const navLinks = [...document.querySelectorAll('#menu a')];
 const sections = [document.querySelector('.hero'), ...['javier', 'sobre-mi', 'proyectos', 'contacto'].map(id => document.getElementById(id))];
 const observer = new IntersectionObserver(entries => {
@@ -12,10 +17,12 @@ menuButton?.addEventListener('click', () => {
   const expanded = menuButton.getAttribute('aria-expanded') === 'true';
   menuButton.setAttribute('aria-expanded', String(!expanded));
   menu.classList.toggle('open', !expanded);
+  updateMenuLabel();
 });
 menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
   menu.classList.remove('open');
   menuButton?.setAttribute('aria-expanded', 'false');
+  updateMenuLabel();
 }));
 
 const form = document.querySelector('#contact-form');
@@ -31,6 +38,8 @@ function readBrief(){
   const field=form.elements.namedItem(name);
   field.setCustomValidity(field.value.trim()?'':(en?'Please complete this field.':'Completa este campo.'));
  }
+ const emailField=form.elements.namedItem('correo');
+ emailField.setCustomValidity(emailField.validity.typeMismatch?(en?'Please enter a valid email address.':'Introduce un correo electrónico válido.'):'');
  if(!form.reportValidity())return null;
  const data=new FormData(form);
  const service=form.querySelector('[name="servicio"]').selectedOptions[0].textContent;
@@ -46,7 +55,7 @@ form.addEventListener('submit',event=>{
  document.querySelector('#consultation-text').textContent=brief;
  whatsappDraft.href='https://wa.me/50761713656?text='+encodeURIComponent(brief);
  prepared.hidden=false;
- status.textContent=document.documentElement.lang==='en'?'Review your draft below. Nothing has been sent.':'Revisa tu consulta abajo. Todavía no se ha enviado nada.';
+ status.textContent=document.documentElement.lang==='en'?'Your inquiry is ready to review. No message has been sent.':'Tu consulta está lista para revisar. No se ha enviado ningún mensaje.';
  whatsappDraft.focus({preventScroll:true});
 });
 document.querySelector('#download-brief').addEventListener('click',()=>{
@@ -57,64 +66,88 @@ document.querySelector('#download-brief').addEventListener('click',()=>{
 });
 
 const translations = {
-  'Diseño, desarrollo y presencia digital.':'Design, development & digital presence.',
-  'Explora los servicios':'Explore our services','De la idea a la web.':'From idea to online.','Trabajo seleccionado.':'Selected work.',
-  'Tu próximo proyecto':'Your next project','Descargar borrador':'Download your brief',
-  'Prepara tu idea. Este borrador se descarga en tu dispositivo; no se envía.':'Shape your idea. Download a brief to your device; this form does not send a message.',
-  'Cada gran página comienza con una buena idea. Prepara la tuya mientras habilitamos nuestros canales de contacto.':'Every great website starts with a good idea. Shape yours while we set up our contact channels.',
-  'Saltar al contenido':'Skip to content','Inicio':'Home','Sobre mí':'About','Proyectos':'Projects','Contacto':'Contact','Servicios':'Services','Productos':'Products',
-  'Creo sitios web':'We create websites','que se sienten':'that feel','hechos para ti.':'made for you.',
-  'Diseño y desarrollo web para negocios en Panamá y más allá. Páginas adaptables, catálogos y seguimiento SEO para cuidar tu presencia digital.':'Web design and development for businesses in Panama and beyond. Responsive websites, catalogs and SEO monitoring for a thoughtful online presence.',
-  'Ver mis trabajos':'View our work','DESLIZA PARA CONOCER MÁS':'SCROLL TO EXPLORE',
-  'Diseño páginas que se ven bien y funcionan':'We create websites that look great and work','en cualquier dispositivo.':'on every device.',
-  'Trabajo desde la primera idea hasta una página lista para compartir. Cada proyecto busca explicar lo importante con orden, personalidad y una experiencia cómoda desde computadora o celular.':'From the first idea to launch, we create clear, distinctive websites that are easy to use on any screen.',
-  'Diseño y desarrollo web':'Web design & development','Tiendas y catálogos':'Stores & catalogs','Adaptación móvil':'Mobile-friendly design','Seguimiento SEO':'SEO monitoring','Mantenimiento web':'Website maintenance',
-  'PROYECTO 01':'PROJECT 01','NUTRICIÓN CON UNA MIRADA CERCANA':'NUTRITION WITH A PERSONAL TOUCH','Tu bienestar,':'Your wellbeing,','más cerca de ti.':'closer to you.','Hábitos posibles, información clara y acompañamiento profesional.':'Practical habits, clear information and professional guidance.','NUTRICIÓN & BIENESTAR':'NUTRITION & WELLBEING',
-  'Sitio de nutrición y bienestar de la Lic. Viannette Lima. Reúne orientación nutricional, charlas, contenidos de bienestar y un catálogo de productos en una experiencia cálida y fácil de explorar.':'A nutrition and wellness website for Viannette Lima, bringing together guidance, talks, articles and a product catalog in a welcoming experience.',
-  'Sitio web · Catálogo · Blog · Diseño responsive':'Website · Catalog · Blog · Responsive design','Ver proyecto':'View project','Crear algo así':'Start a project','PRÓXIMO PROYECTO':'NEXT PROJECT','Tu idea puede estar aquí.':'Your idea could be next.','Una página para mostrar tu negocio, tus servicios o tus productos con una identidad propia.':'A website that gives your business, services or products their own identity.','Hablemos de tu proyecto':'Let’s talk about your project',
-  '¿Tienes una idea?':'Have an idea?','Hagámosla visible.':'Let’s bring it to life.','Cuéntame qué necesitas construir. Dejaremos este contacto listo con tus datos reales en el siguiente ajuste.':'Tell us what you would like to build. Contact options are coming soon.',
-  'Nombre':'Name','Correo':'Email','Cuéntame de tu idea':'Tell us about your idea','Preparar mensaje':'Prepare message','Diseño y desarrollo web · Panamá':'Web design & development · Panama','Volver arriba ↑':'Back to top ↑'
+  "Saltar al contenido": "Skip to content",
+  "WEB STUDIO": "WEB STUDIO",
+  "Inicio": "Home",
+  "Sobre mí": "About me",
+  "Servicios": "Services",
+  "Proyectos": "Projects",
+  "Contacto": "Contact",
+  "Diseño, desarrollo y presencia digital.": "Design, development & digital presence.",
+  "Creo sitios web": "I create websites",
+  "que se sienten": "that feel",
+  "hechos para ti.": "made for you.",
+  "Diseño y desarrollo web para negocios en Panamá y otros países. Páginas adaptables, catálogos y seguimiento SEO para destacar tu negocio en internet.": "Web design and development for businesses in Panama and beyond. Responsive websites, catalogs and SEO monitoring to help your business stand out online.",
+  "Ver mis trabajos": "View my work",
+  "Explora los servicios": "Explore my services",
+  "DESLIZA PARA CONOCER MÁS": "SCROLL TO EXPLORE",
+  "Detrás de OmegaOwl": "Behind OmegaOwl",
+  "Hola, ¿qué tal?": "Hi there!",
+  "Soy Javier.": "I’m Javier.",
+  "Hablemos de tu idea": "Let’s talk about your idea",
+  "Soy desarrollador de páginas web y la persona detrás de OmegaOwl.": "I’m a web developer and the person behind OmegaOwl.",
+  "Me gusta dar forma a ideas y convertirlas en páginas claras, atractivas y cómodas de usar. Busco que cada proyecto refleje la personalidad de quien está detrás y ayude a presentar lo que ofrece.": "I enjoy turning ideas into clear, engaging websites that are easy to use. My goal is for each website to reflect your personality and show people what you offer.",
+  "Mi enfoque reúne diseño, desarrollo y mejora continua: escuchar lo que necesitas, cuidar los detalles y construir una presencia digital que pueda evolucionar contigo.": "My approach brings together design, development and ongoing improvement: listening to what you need, caring about the details and building an online presence that can evolve with you.",
+  "De la idea a la web.": "From idea to launch.",
+  "Diseño páginas que se ven bien y funcionan": "I design websites that look great and work",
+  "en cualquier dispositivo.": "on every device.",
+  "Te acompaño desde la primera idea hasta la publicación de tu web. Creo páginas claras, con personalidad y fáciles de usar desde una computadora o un celular.": "I work with you from the first idea to launch, creating clear, distinctive websites that are easy to use on a computer or a phone.",
+  "Encuentra lo que necesitas": "Find what you need",
+  "Diseño y desarrollo web": "Web design & development",
+  "Una página con identidad propia que explica tu negocio y guía a tus visitantes. Desde la primera idea hasta su publicación.": "From the initial idea to launch, I build a distinctive website that explains what your business offers and guides your visitors.",
+  "Diseñemos tu web": "Let’s design your website",
+  "Catálogos y tiendas": "Catalogs & online stores",
+  "Productos bien presentados, navegación clara y una experiencia de compra pensada para tu negocio. El alcance se define contigo.": "Well-presented products, clear navigation and a shopping experience tailored to your business. We agree on the scope together.",
+  "Presenta tus productos": "Showcase your products",
+  "SEO y mantenimiento": "SEO & maintenance",
+  "Seguimiento de tu visibilidad en buscadores, mejoras de contenido y mantenimiento para que tu página evolucione después de su publicación.": "Search visibility monitoring, content improvements and maintenance to help your website evolve after launch.",
+  "Mejoremos tu presencia": "Improve your online presence",
+  "Así damos forma a tu web.": "How we bring your website to life.",
+  "Un punto de partida claro, con decisiones que revisamos juntos.": "A clear process, with decisions we review together.",
+  "Entender tu idea": "Understand your idea",
+  "Diseñar y revisar": "Design and review",
+  "Preparar y publicar": "Prepare and launch",
+  "Conversamos sobre tu negocio, a quién quieres llegar y qué necesita hacer tu página. Definimos el contenido y el alcance antes de empezar.": "We discuss your business, who you want to reach and what your website needs to do. We agree on the content and scope before starting.",
+  "Preparo la estructura y el diseño para revisarlos contigo. Ajustamos textos, imágenes y navegación para que todo tenga sentido.": "I prepare the structure and design for us to review together. We refine the copy, images and navigation so everything works together.",
+  "Desarrollo la página, revisamos cómo se ve y funciona en distintos dispositivos y preparo su publicación. Acordamos las mejoras y el mantenimiento según lo que necesites.": "I develop the website, we review how it looks and works on different devices, and I prepare it for launch. We agree on improvements and maintenance based on your needs.",
+  "Proyecto destacado.": "Featured project.",
+  "Sitio de nutrición y bienestar de la Lic. Viannette Lima. Servicios, catálogo de productos y contenidos en español, con una identidad cálida y cercana.": "A nutrition and wellness website for Viannette Lima, featuring services, a product catalog and Spanish-language content with a warm, approachable design.",
+  "Ver proyecto": "View project",
+  "Crear algo así": "Start a project",
+  "Sobre el proyecto": "About the project",
+  "El proyecto": "The project",
+  "La experiencia": "The experience",
+  "Diseño y desarrollo de una web adaptable con servicios, catálogo de productos y contenidos de bienestar.": "Design and development of a responsive website featuring services, a product catalog and wellness content.",
+  "Una identidad cálida, información organizada y contacto directo con Viannette desde cualquier dispositivo.": "A warm design, organized information and direct contact with Viannette on any device.",
+  "Ampliar vista": "Expand preview",
+  "Explorar sitio": "Explore the website",
+  "Tu próximo proyecto": "Your next project",
+  "Tu siguiente web": "Your next website",
+  "empieza aquí.": "starts here.",
+  "Cuéntame sobre tu negocio, tus objetivos y la web que imaginas. Prepara tu consulta, revísala y continúa la conversación por WhatsApp.": "Tell me about your business, your goals and the website you have in mind. Prepare your inquiry, review it and continue the conversation on WhatsApp.",
+  "Una idea clara.": "A clear idea.",
+  "Un diseño con intención.": "Design with purpose.",
+  "Una web que evoluciona.": "A website that evolves.",
+  "Cuéntame sobre tu proyecto.": "Tell me about your project.",
+  "¿Qué necesitas?": "What do you need?",
+  "Una nueva página web": "A new website",
+  "Un catálogo o una tienda": "A catalog or an online store",
+  "Mejorar una web existente": "Improve an existing website",
+  "Estoy explorando opciones": "I’m exploring my options",
+  "Nombre": "Name",
+  "Correo (opcional)": "Email (optional)",
+  "Cuéntame sobre tu idea": "Tell me about your idea",
+  "Preparar mi consulta": "Prepare my inquiry",
+  "Tu consulta está lista. Revísala antes de continuar:": "Your inquiry is ready. Review it before continuing:",
+  "Continuar por WhatsApp": "Continue on WhatsApp",
+  "Descargar resumen": "Download project summary",
+  "Al preparar tu consulta, no se envía ningún mensaje. Podrás revisarla, editarla y enviarla desde WhatsApp.": "Preparing your inquiry does not send a message. You can review, edit and send it in WhatsApp.",
+  "Desliza para explorar la captura.": "Scroll to explore the screenshot.",
+  "Abrir la web actual": "Open the live website",
+  "Correo": "Email",
+  "Diseño y desarrollo web · Panamá": "Web design & development · Panama",
+  "Volver arriba ↑": "Back to top ↑"
 };
-Object.assign(translations,{
- 'Sitio de nutrición y bienestar de la Lic. Viannette Lima. Servicios, catálogo de productos y contenidos en español, con una identidad cálida y cercana.':'A nutrition and wellness website for Viannette Lima. Services, a product catalog and Spanish-language content with a welcoming, personal identity.',
- 'Sobre el proyecto':'About the project','Tu proyecto':'Your project',
- 'Encuentra lo que necesitas':'Find what you need',
- 'Una página con identidad propia que explica tu negocio y guía a tus visitantes. Desde la primera idea hasta su publicación.':'A distinctive website that explains your business and guides your visitors. From the first idea to launch.',
- 'Diseñemos tu web':'Let’s design your website','Catálogos y tiendas':'Catalogs & stores',
- 'Productos bien presentados, navegación clara y una experiencia de compra pensada para tu negocio. El alcance se define contigo.':'Well-presented products, clear navigation and a shopping experience shaped around your business. We define the scope together.',
- 'Presenta tus productos':'Showcase your products','SEO y cuidado continuo':'SEO & ongoing care',
- 'Seguimiento de visibilidad, mejoras de contenido y mantenimiento para que tu página siga creciendo después del lanzamiento.':'Visibility monitoring, content improvements and maintenance to help your website evolve after launch.',
- 'Mejoremos tu presencia':'Improve your presence','Explorar sitio':'Explore website',
- 'El proyecto':'The project','La experiencia':'The experience',
- 'Diseño y desarrollo de una web adaptable con servicios, catálogo de productos y contenidos de bienestar.':'Design and development of a responsive website with services, a product catalog and wellness content.',
- 'Una identidad cálida, información organizada y acceso directo a la profesional desde cualquier pantalla.':'A welcoming identity, organized information and direct access to the professional on every screen.',
- 'Tu siguiente web':'Your next website','empieza aquí.':'starts here.',
- 'Tu negocio, tus objetivos y lo que imaginas. Dale forma a tu proyecto en unos minutos y guarda un resumen para el siguiente paso.':'Your business, your goals and what you have in mind. Shape your project in a few minutes and save a brief for the next step.',
- 'Una idea clara.':'A clear idea.','Un diseño con intención.':'Design with purpose.','Una web que evoluciona.':'A website that evolves.',
- 'Correo y redes próximamente.':'Email and social channels coming soon.',
- 'Cuéntanos lo que imaginas.':'Tell us what you imagine.','¿Qué necesitas?':'What do you need?',
- 'Una nueva página web':'A new website','Un catálogo o tienda':'A catalog or store','Mejorar una web existente':'Improve an existing website','Todavía lo estoy explorando':'I’m still exploring',
- 'Guardar mi idea':'Save my idea',
- 'Descarga un resumen en tu dispositivo. Este formulario no envía mensajes.':'Download a brief to your device. This form does not send messages.'
-});
-Object.assign(translations,{
- 'Detrás de OmegaOwl':'Behind OmegaOwl','Hola, ¿qué tal?':'Hi there!','Soy Javier.':'I’m Javier.',
- 'Hablemos de tu idea':'Let’s talk about your idea',
- 'Soy desarrollador de páginas web y la persona detrás de OmegaOwl.':'I’m a web developer and the person behind OmegaOwl.',
- 'Me gusta dar forma a ideas y convertirlas en páginas claras, atractivas y cómodas de usar. Busco que cada proyecto refleje la personalidad de quien está detrás y ayude a presentar lo que ofrece.':'I enjoy shaping ideas into clear, engaging websites that feel easy to use. I want each project to reflect the personality behind it and help people understand what it offers.',
- 'Mi enfoque reúne diseño, desarrollo y mejora continua: escuchar lo que necesitas, cuidar los detalles y construir una presencia digital que pueda evolucionar contigo.':'My approach brings together design, development and ongoing improvement: listening to what you need, caring about the details and building a digital presence that can evolve with you.',
- 'Así damos forma a tu web.':'How we shape your website.',
- 'Un punto de partida claro, con decisiones que revisamos juntos.':'A clear starting point, with decisions we review together.',
- 'Entender tu idea':'Understand your idea','Diseñar y revisar':'Design and review','Preparar y publicar':'Prepare and launch',
- 'Conversamos sobre tu negocio, a quién quieres llegar y qué necesita hacer tu página. Definimos el contenido y el alcance antes de empezar.':'We discuss your business, who you want to reach and what your website needs to do. We agree on content and scope before starting.',
- 'Preparo la estructura y el diseño para revisarlos contigo. Ajustamos textos, imágenes y navegación para que todo tenga sentido.':'I prepare the structure and design for us to review together. We refine copy, images and navigation so everything makes sense.',
- 'Desarrollo la página, revisamos cómo se ve en distintos tamaños y preparo su publicación. Las mejoras y el mantenimiento se acuerdan según lo que necesites.':'I develop the website, we review it on different screen sizes and I prepare its launch. Improvements and maintenance are agreed around your needs.',
- 'Ampliar vista':'Expand preview','Desliza para explorar la captura.':'Scroll to explore the screenshot.','Abrir la web actual':'Open the current website',
- 'Tu negocio, tus objetivos y lo que imaginas. Prepara tu consulta, revísala y continúa la conversación por WhatsApp.':'Your business, your goals and what you have in mind. Prepare your inquiry, review it and continue the conversation on WhatsApp.',
- 'Correo (opcional)':'Email (optional)','Preparar consulta':'Prepare inquiry','Tu consulta está lista para revisar:':'Your inquiry is ready to review:',
- 'Continuar por WhatsApp':'Continue on WhatsApp','Descargar resumen':'Download brief',
- 'Preparar la consulta no envía mensajes. Al abrir WhatsApp podrás editarla y enviarla tú.':'Preparing your inquiry does not send a message. In WhatsApp, you can edit it and send it yourself.'
-});
 const textNodes=[];
 const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement.closest('script,style,#language-toggle,.preview-state,#preview-live')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
 while(walker.nextNode()){const node=walker.currentNode;const key=node.textContent.trim();if(translations[key]) textNodes.push({node,spanish:node.textContent,english:node.textContent.replace(key,translations[key])});}
@@ -123,17 +156,17 @@ function setLanguage(language,remember=false){
  if(remember){try{localStorage.setItem('omegaowl-language',language)}catch{}}
  resetConsultation();
  document.documentElement.lang=language;
+ updateMenuLabel();
  document.title=language==='en'?'OmegaOwl — Web Design & SEO in Panama':'OmegaOwl — Diseño web y SEO en Panamá';
- document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore OmegaOwl and our Nutrivia project.':'Diseño web, desarrollo adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce OmegaOwl y nuestro proyecto Nutrivia.';
+ document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive web development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore OmegaOwl and my Nutrivia project.':'Diseño y desarrollo web adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce OmegaOwl y mi proyecto Nutrivia.';
  document.querySelector('#menu').setAttribute('aria-label',language==='en'?'Main navigation':'Navegación principal');
  document.querySelector('.service-list').setAttribute('aria-label',language==='en'?'Services':'Servicios');
  document.querySelector('.tech-icons').setAttribute('aria-label',language==='en'?'Web technologies':'Tecnologías web');
- document.querySelector('.project-preview').setAttribute('aria-label',language==='en'?'Visit Nutrivia, a Spanish-language website':'Ver la página de Nutrivia');
  document.querySelector('.project-screenshot').alt=language==='en'?'Actual Nutrivia homepage in Spanish, with its original logo and photograph of Viannette Lima.':'Captura real de Nutrivia: logo original, portada en español y fotografía de la Lic. Viannette Lima.';
  for(const item of textNodes)item.node.textContent=language==='en'?item.english:item.spanish;
  languageButton.querySelector('img').src=language==='en'?'assets/flag-es.svg':'assets/flag-us.svg';
  languageButton.title=language==='en'?'Español':'English';
- languageButton.setAttribute('aria-label',language==='en'?'Cambiar a español':'Switch to English');
+ languageButton.setAttribute('aria-label',language==='en'?'Switch to Spanish':'Cambiar a inglés');
  document.querySelector('[name="nombre"]').placeholder=language==='en'?'Your name':'Tu nombre';
  document.querySelector('[name="mensaje"]').placeholder=language==='en'?'I need a website for…':'Quiero una página para…';
  document.querySelector('[name="correo"]').placeholder=language==='en'?'you@example.com':'tu@correo.com';
@@ -144,6 +177,8 @@ function setLanguage(language,remember=false){
  document.querySelector('#preview-open').setAttribute('aria-label',language==='en'?'Expand Nutrivia preview':'Ampliar la vista de Nutrivia');
  document.querySelector('#preview-close').setAttribute('aria-label',language==='en'?'Close expanded preview':'Cerrar vista ampliada');
  document.querySelector('.expanded-image').setAttribute('aria-label',language==='en'?'Expanded screenshot of Nutrivia':'Captura ampliada de Nutrivia');
+ document.querySelector('.live-preview').title=language==='en'?'Live Nutrivia homepage in Spanish':'Portada de Nutrivia en vivo, en español';
+ document.querySelector('.expanded-image img').alt=language==='en'?'Nutrivia homepage in Spanish, with its logo and a photograph of Viannette Lima.':'Portada de Nutrivia en español, con el logo y la fotografía de Viannette Lima.';
  updatePreviewLabel();
 }
 languageButton.addEventListener('click',()=>setLanguage(document.documentElement.lang==='en'?'es':'en',true));
@@ -163,7 +198,7 @@ function updatePreviewLabel(){
  const live=document.querySelector('.preview-stage').classList.contains('is-live');
  const en=document.documentElement.lang==='en';
  const button=document.querySelector('#preview-live');
- document.querySelector('.preview-state').textContent=live?(en?'Live website · Spanish':'Sitio en vivo · Español'):(en?'Lightweight preview · Spanish':'Vista ligera · Español');
+ document.querySelector('.preview-state').textContent=live?(en?'Live website · Spanish':'Sitio en vivo · En español'):(en?'Nutrivia preview · Spanish':'Vista previa de Nutrivia · En español');
  button.textContent=button.disabled?(en?'Loading…':'Cargando…'):(live?(en?'Reload live view':'Recargar vista en vivo'):(en?'View live website':'Ver web en vivo'));
 }
 new ResizeObserver(entries=>{
@@ -183,7 +218,7 @@ liveButton.addEventListener('click',()=>{
  liveTimeout=setTimeout(()=>{
   if(!liveButton.disabled)return;
   liveButton.disabled=false;updatePreviewLabel();
-  document.querySelector('.preview-state').textContent=document.documentElement.lang==='en'?'Preview unavailable. Use Explore website.':'Vista no disponible. Usa Explorar sitio.';
+  document.querySelector('.preview-state').textContent=document.documentElement.lang==='en'?'The preview is unavailable. Select “Explore the website” to open Nutrivia.':'La vista previa no está disponible. Selecciona «Explorar sitio» para abrir Nutrivia.';
  },15000);
 });
 const previewDialog=document.querySelector('#preview-dialog');
