@@ -1,13 +1,18 @@
 # Portafolio de desarrollo web
 
-Página estática y responsive para presentar servicios de desarrollo web. Incluye Nutrivia como proyecto destacado.
+Página estática de Vértice Studio con diseño oscuro, inglés por defecto, selector de español y Nutrivia como proyecto destacado. Los estilos actuales están en `studio.css`.
+
+Las animaciones respetan la preferencia de movimiento reducido y pueden activarse o pausarse desde la portada. El formulario descarga un borrador local; no envía correos ni guarda datos en un servidor.
 
 ## Datos pendientes de personalizar
 
-- Nombre final de la marca.
 - Correo, WhatsApp y redes sociales.
 - Proyectos adicionales y enlaces definitivos.
 
 ## Vista local
 
 Desde esta carpeta ejecuta `npx serve .` y abre la URL indicada.
+
+## Publicación
+
+Verificar la cuenta con `npx wrangler whoami` y publicar con `npx wrangler deploy`.
