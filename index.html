@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio de desarrollo web de Javier.">
+  <meta name="theme-color" content="#f7f6ff">
+  <title>Javier — Desarrollo web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="header" id="inicio">
+    <a class="brand" href="#inicio" aria-label="Javier, inicio"><span class="brand-mark">J</span><span>JAVIER<span class="brand-dot">.</span></span></a>
+    <button class="menu-button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">Abrir menú</span></button>
+    <nav id="menu" aria-label="Navegación principal">
+      <a class="active" href="#inicio">Inicio</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div><div class="orb orb-three" aria-hidden="true"></div>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="intro">Hola, soy Javier.</p>
+        <h1 id="hero-title">Creo sitios web<br>que se sienten<br><span>hechos para ti.</span></h1>
+        <p class="hero-text">Diseño y desarrollo páginas claras, modernas y adaptadas a cada pantalla para que una idea tenga presencia en internet.</p>
+        <a class="primary-action" href="#proyectos">Ver mis trabajos <span aria-hidden="true">✦</span></a>
+      </div>
+      <div class="hero-sculpture" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+      <p class="scroll-note" aria-hidden="true">DESLIZA PARA CONOCER MÁS</p>
+    </section>
+
+    <section class="about section" id="sobre-mi" aria-labelledby="about-title">
+      <div class="section-label">01 <span>Una web que se entiende</span></div>
+      <div class="about-content">
+        <h2 id="about-title">Diseño páginas que se ven bien y funcionan <em>en cualquier dispositivo.</em></h2>
+        <div class="about-text">
+          <p>Trabajo desde la primera idea hasta una página lista para compartir. Cada proyecto busca explicar lo importante con orden, personalidad y una experiencia cómoda desde computadora o celular.</p>
+          <ul class="skills-list" aria-label="Servicios">
+            <li>Diseño web</li><li>Portafolios</li><li>Catálogos</li><li>Landing pages</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects section" id="proyectos" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div class="section-label">02 <span>Selección de proyectos</span></div>
+        <h2 id="projects-title">Trabajos<br>recientes.</h2>
+      </div>
+
+      <article class="project nutrivia-project">
+        <div class="project-preview" aria-label="Vista previa ilustrativa de Nutrivia">
+          <div class="preview-nav"><span class="preview-logo">Nutrivia</span><span>Servicios</span><span>Productos</span><span>Blog</span></div>
+          <div class="preview-inner"><div><small>NUTRICIÓN CON UNA MIRADA CERCANA</small><strong>Tu bienestar,<br><i>más cerca de ti.</i></strong><span>Hábitos posibles, información clara y acompañamiento profesional.</span></div><div class="preview-person"><b></b><i></i></div></div>
+          <span class="preview-caption">NUTRICIÓN &amp; BIENESTAR</span>
+        </div>
+        <div class="project-copy">
+          <p class="project-number">PROYECTO 01</p>
+          <h3>Nutrivia</h3>
+          <p class="project-summary">Sitio de nutrición y bienestar de la Lic. Viannette Lima. Reúne orientación nutricional, charlas, contenidos de bienestar y un catálogo de productos en una experiencia cálida y fácil de explorar.</p>
+          <p class="project-tech">Sitio web · Catálogo · Blog · Diseño responsive</p>
+          <div class="project-actions">
+            <a class="project-link" href="https://lunox-proyecto.pages.dev/" target="_blank" rel="noopener noreferrer">Ver proyecto <span aria-hidden="true">↗</span></a>
+            <a class="project-link secondary" href="#contacto">Crear algo así <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project project-placeholder">
+        <div class="project-placeholder-art" aria-hidden="true"><span>PRÓXIMO</span><b>+</b></div>
+        <div class="project-copy">
+          <p class="project-number">PRÓXIMO PROYECTO</p>
+          <h3>Tu idea puede estar aquí.</h3>
+          <p class="project-summary">Una página para mostrar tu negocio, tus servicios o tus productos con una identidad propia.</p>
+          <a class="project-link" href="#contacto">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="contact-orb" aria-hidden="true"></div>
+      <p class="section-label light">03 <span>Contacto</span></p>
+      <div class="contact-layout"><div><h2 id="contact-title">¿Tienes una idea?<br><span>Hagámosla visible.</span></h2><p>Cuéntame qué necesitas construir. Dejaremos este contacto listo con tus datos reales en el siguiente ajuste.</p></div>
+        <form id="contact-form" novalidate>
+          <label>Nombre<input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
+          <label>Correo<input name="correo" type="email" autocomplete="email" required placeholder="tu@correo.com"></label>
+          <label>Cuéntame de tu idea<textarea name="mensaje" required placeholder="Quiero una página para…"></textarea></label>
+          <button type="submit">Preparar mensaje <span aria-hidden="true">↗</span></button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#inicio"><span class="brand-mark">J</span><span>JAVIER<span class="brand-dot">.</span></span></a><p>Diseño y desarrollo web · Panamá</p><a href="#inicio">Volver arriba ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
