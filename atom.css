@@ -1,4 +1,7 @@
 /* Pearl nucleus, three orbital planes and continuous electron paths. */
+.brand-symbol{width:38px;height:38px;flex-shrink:0}.brand-wordmark{line-height:1.05}.brand-wordmark small{display:block;font-family:'DM Sans',sans-serif;font-size:8px;font-weight:400;letter-spacing:.25em;color:var(--muted);margin-top:6px}.brand{gap:11px}footer .brand-symbol{width:30px;height:30px}footer .brand-wordmark small{font-size:7px;margin-top:5px}
+.project-preview{display:block;background:#f8f7f2}.project-screenshot{width:100%;height:auto;display:block}
+@media(max-width:600px){.header .brand-symbol{width:30px;height:30px}.header .brand-wordmark small{font-size:7px;margin-top:4px}.header>.brand{font-size:18px}}
 .hero-sculpture{opacity:.9;animation:atomFloat 16s ease-in-out infinite;pointer-events:none}
 .hero-sculpture span{--orbit:#abd8de;--angle:-35deg;border-color:color-mix(in srgb,var(--orbit) 45%,transparent);transform:rotate(var(--angle)) scaleX(.46);box-shadow:0 0 22px #abd8de09,inset 0 0 20px #abd8de09}
 .hero-sculpture span:nth-child(2){--orbit:#bba9ec;--angle:25deg;transform:rotate(var(--angle)) scaleX(.46)}

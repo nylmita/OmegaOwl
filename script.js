@@ -60,10 +60,10 @@ form?.addEventListener('submit', (event) => {
   }
   const en=document.documentElement.lang==='en';
   const data=new FormData(form);
-  const brief=`VÉRTICE STUDIO — ${en?'Project brief':'Borrador del proyecto'}\n\n${en?'Name':'Nombre'}: ${data.get('nombre')}\n${en?'Email':'Correo'}: ${data.get('correo')}\n\n${en?'Project idea':'Idea del proyecto'}\n${data.get('mensaje')}\n`;
+  const brief=`TRAZORA WEB STUDIO — ${en?'Project brief':'Borrador del proyecto'}\n\n${en?'Name':'Nombre'}: ${data.get('nombre')}\n${en?'Email':'Correo'}: ${data.get('correo')}\n\n${en?'Project idea':'Idea del proyecto'}\n${data.get('mensaje')}\n`;
   const url=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));
   const link=document.createElement('a');
-  link.href=url;link.download='vertice-project-brief.txt';document.body.append(link);link.click();link.remove();
+  link.href=url;link.download='trazora-project-brief.txt';document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
   status.textContent=en?'Your brief is ready. Check your downloads; no message was sent.':'Tu borrador está listo. Revisa tus descargas; no se envió ningún mensaje.';
 });
@@ -75,7 +75,7 @@ const translations = {
   'Prepara tu idea. Este borrador se descarga en tu dispositivo; no se envía.':'Shape your idea. Download a brief to your device; this form does not send a message.',
   'Cada gran página comienza con una buena idea. Prepara la tuya mientras habilitamos nuestros canales de contacto.':'Every great website starts with a good idea. Shape yours while we set up our contact channels.',
   'Saltar al contenido':'Skip to content','Inicio':'Home','Sobre mí':'About','Proyectos':'Projects','Contacto':'Contact','Servicios':'Services','Productos':'Products',
-  'Hola, somos Vértice.':'Hello, we are Vértice.','Creo sitios web':'We create websites','que se sienten':'that feel','hechos para ti.':'made for you.',
+  'Creo sitios web':'We create websites','que se sienten':'that feel','hechos para ti.':'made for you.',
   'Creamos páginas web para dar presencia a tu negocio y te acompañamos con el seguimiento de su visibilidad en buscadores.':'We create websites that give your business a place online and help you monitor its search visibility.',
   'Ver mis trabajos':'View our work','DESLIZA PARA CONOCER MÁS':'SCROLL TO EXPLORE',
   'Diseño páginas que se ven bien y funcionan':'We create websites that look great and work','en cualquier dispositivo.':'on every device.',
@@ -93,11 +93,12 @@ while(walker.nextNode()){const node=walker.currentNode;const key=node.textConten
 const languageButton=document.querySelector('#language-toggle');
 function setLanguage(language){
  document.documentElement.lang=language;
- document.title=language==='en'?'Vértice Studio — Web development':'Vértice Studio — Desarrollo web';
+ document.title=language==='en'?'Trazora Web Studio — Web development':'Trazora Web Studio — Desarrollo web';
  document.querySelector('#menu').setAttribute('aria-label',language==='en'?'Main navigation':'Navegación principal');
  document.querySelector('.skills-list').setAttribute('aria-label',language==='en'?'Services':'Servicios');
  document.querySelector('.tech-icons').setAttribute('aria-label',language==='en'?'Web technologies':'Tecnologías web');
- document.querySelector('.project-preview').setAttribute('aria-label',language==='en'?'Nutrivia project preview':'Vista previa de Nutrivia');
+ document.querySelector('.project-preview').setAttribute('aria-label',language==='en'?'Visit Nutrivia, a Spanish-language website':'Ver la página de Nutrivia');
+ document.querySelector('.project-screenshot').alt=language==='en'?'Actual Nutrivia homepage in Spanish, with its original logo and photograph of Viannette Lima.':'Captura real de Nutrivia: logo original, portada en español y fotografía de la Lic. Viannette Lima.';
  for(const item of textNodes)item.node.textContent=language==='en'?item.english:item.spanish;
  languageButton.querySelector('img').src=language==='en'?'assets/flag-es.svg':'assets/flag-us.svg';
  languageButton.title=language==='en'?'Español':'English';
@@ -105,7 +106,7 @@ function setLanguage(language){
  document.querySelector('[name="nombre"]').placeholder=language==='en'?'Your name':'Tu nombre';
  document.querySelector('[name="mensaje"]').placeholder=language==='en'?'I need a website for…':'Quiero una página para…';
  document.querySelector('[name="correo"]').placeholder=language==='en'?'you@example.com':'tu@correo.com';
- document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'Vértice Studio, home':'Vértice Studio, inicio');
+ document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'Trazora Web Studio, home':'Trazora Web Studio, inicio');
  updateMotion();
  status.textContent='';
 }

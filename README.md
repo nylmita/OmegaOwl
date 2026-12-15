@@ -1,6 +1,8 @@
 # Portafolio de desarrollo web
 
-Página estática de Vértice Studio con diseño oscuro, inglés por defecto, selector de español y Nutrivia como proyecto destacado. Los estilos actuales están en `studio.css`.
+Página estática de Trazora Web Studio con diseño oscuro, inglés por defecto, selector de español y Nutrivia como proyecto destacado. Los estilos actuales están en `studio.css` y `atom.css`.
+
+La imagen de Nutrivia es una captura de su portada publicada, con logo y contenido original en español. Se mantiene sin traducción al cambiar el idioma del portafolio.
 
 Por decisión del propietario, las animaciones comienzan automáticamente incluso con movimiento reducido, sin botón de pausa. Las partículas se suspenden cuando la pestaña no está visible. El átomo combina un núcleo nacarado y tres órbitas con electrones. El selector de idioma muestra banderas SVG de España y Estados Unidos. El formulario descarga un borrador local; no envía correos ni guarda datos en un servidor.
 
