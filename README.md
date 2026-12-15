@@ -1,28 +1,36 @@
-# Portafolio de desarrollo web
+# OmegaOwn
 
-Página estática de Trazora Web Studio con diseño oscuro, inglés por defecto, selector de español y Nutrivia como proyecto destacado. Los estilos actuales están en `studio.css`, `atom.css` y `refinements.css`.
+Sitio de diseño y desarrollo web de Javier Fasta. Marca OmegaOwn con el emblema C aprobado: un búho con silueta de omega. Sitio público: https://omegaown.pages.dev/. Repositorio: https://github.com/nylmita/OmegaOwn.
 
-Nutrivia se carga desde su URL pública en un iframe de vista previa al acercarse a la sección. Muestra la versión publicada en español y se vuelve a consultar al recargar el portafolio; no hay que volver a capturar manualmente cada mejora. La captura original aparece durante la carga y si JavaScript está desactivado. La integración depende de que Nutrivia siga permitiendo el contenido embebido. La vista se abre con un enlace en una pestaña propia para interactuar con el sitio.
+## Experiencia
 
-Los servicios tienen enlaces que preseleccionan el tipo de proyecto en el formulario. El resumen descargado incluye ese servicio. La sección de servicios usa texto sin la ilustración de pantallas descartada. Nutrivia se presenta con texto y vista de la web en dos columnas, con formas orgánicas animadas detrás; el movimiento se pausa fuera de pantalla. En móvil, el proyecto se apila y el átomo se coloca completo bajo el contenido de la portada.
+- Inglés por defecto, español mediante el selector de banderas y preferencia guardada localmente cuando el navegador lo permite.
+- Presentación de Javier, servicios y explicación del proceso: entender la idea, diseñar y revisar, preparar y publicar. Sin cifras de experiencia ni plazos inventados.
+- Nutrivia con captura ligera inicial y visor ampliable. El sitio en vivo, siempre en español, se carga solo al pulsar el botón correspondiente. Depende de que Nutrivia siga permitiendo el contenido embebido.
+- Formulario que prepara una consulta para revisión, genera el enlace de WhatsApp y permite descargar el resumen. No envía mensajes automáticamente ni guarda consultas en un servidor. Al editar datos o cambiar idioma, se descarta el enlace anterior.
+- Correo e Instagram personales autorizados por el propietario. El botón flotante de WhatsApp aparece solo cuando contacto o el pie son visibles. El número no se imprime como texto.
+- Animaciones automáticas solicitadas por el propietario. Un solo ciclo de canvas limitado a 30 fps; el dibujo se detiene cuando la portada deja de verse. Los movimientos de Nutrivia se detienen fuera de pantalla.
 
-El pie incluye enlaces directos al correo y al Instagram personales autorizados por el propietario, GitHub y WhatsApp, con sus nombres debajo de los iconos. El bloque de contacto destaca solo el correo en un tamaño mayor. WhatsApp también tiene un botón flotante con solo el logo que aparece mientras contacto o el pie son visibles; el número no aparece como texto visible. No requiere plugins externos ni trackers. El formulario sigue descargando un resumen local, mientras que el correo y WhatsApp abren sus aplicaciones para conversar.
+## Archivos
 
-`visuals.js` dibuja las partículas y el átomo con perspectiva, oclusión y estelas. Usa un solo ciclo limitado a 30 fps, adapta la resolución y detiene el dibujo cuando la portada no es visible. No utiliza librerías gráficas externas.
+`index.html`, `script.js`, `visuals.js` y cuatro hojas de estilo: `studio.css`, `atom.css`, `refinements.css`, `experience.css`. Los iconos, el emblema, favicon y la imagen para compartir están en `assets/`.
 
-La portada incluye URL canónica, metadatos de idioma, imagen para compartir, `robots.txt` y `sitemap.xml`. Esto prepara el sitio para descubrimiento e indexación; no confirma que Google ya lo haya indexado ni garantiza tráfico.
-
-Por decisión del propietario, las animaciones comienzan automáticamente incluso con movimiento reducido, sin botón de pausa. Las partículas se suspenden cuando la pestaña no está visible. El átomo combina un núcleo nacarado y tres órbitas con electrones. El selector de idioma muestra banderas SVG de España y Estados Unidos. El formulario descarga un borrador local; no envía correos ni guarda datos en un servidor.
-
-## Datos pendientes de personalizar
-
-- Sustituir los contactos personales por los profesionales cuando estén disponibles.
-- Proyectos adicionales y enlaces definitivos.
+La fuente de la tarjeta social y el prompt del emblema están en `.design/`; no se publican. `robots.txt`, `sitemap.xml` y los metadatos Open Graph/Twitter usan la dirección canónica nueva. La configuración ayuda al descubrimiento, pero no garantiza tráfico ni que una plataforma haya actualizado su caché.
 
 ## Vista local
 
-Desde esta carpeta ejecuta `npx serve .` y abre la URL indicada.
+Ejecutar `python -m http.server 4175 --bind 127.0.0.1` y abrir http://127.0.0.1:4175/.
 
-## Publicación
+## Publicar en Cloudflare Pages
 
-Verificar la cuenta con `npx wrangler whoami` y publicar con `npx wrangler deploy`.
+1. `powershell -NoProfile -File ./build.ps1`
+2. `npx wrangler whoami`
+3. `npx wrangler pages deploy .deploy --project-name omegaown --branch main`
+
+`build.ps1` copia solo los archivos públicos a `.deploy/`. La carpeta resultante está excluida de Git. El proyecto Pages ya existe, por lo que no se necesita crear uno en cada publicación.
+
+Los antiguos enlaces Workers se mantienen como redirecciones al sitio nuevo mediante `.design/redirect.js` y `.design/legacy-worker.jsonc`; no contienen una segunda copia del portafolio. Para actualizarlas, usar `npx wrangler deploy --config .design/legacy-worker.jsonc` y, para la dirección Worker intermedia, añadir `--name omegaown`.
+
+## Pendiente de personalizar
+
+Sustituir correo y redes personales cuando el propietario tenga sus cuentas profesionales. El formulario de contacto sigue requiriendo que el visitante revise y envíe su mensaje desde WhatsApp.

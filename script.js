@@ -1,7 +1,7 @@
 const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('nav');
 const navLinks = [...document.querySelectorAll('#menu a')];
-const sections = [document.querySelector('.hero'), ...['sobre-mi', 'proyectos', 'contacto'].map(id => document.getElementById(id))];
+const sections = [document.querySelector('.hero'), ...['javier', 'sobre-mi', 'proyectos', 'contacto'].map(id => document.getElementById(id))];
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) navLinks.forEach(link => link.classList.toggle('active', link.hash === '#' + (entry.target.id || 'inicio')));
@@ -20,21 +20,40 @@ menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () 
 
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('.form-status');
-form?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
-  const en=document.documentElement.lang==='en';
-  const data=new FormData(form);
-  const service=form.querySelector('[name="servicio"]').selectedOptions[0].textContent;
-  const brief=`TRAZORA WEB STUDIO — ${en?'Project brief':'Borrador del proyecto'}\n\n${en?'Service':'Servicio'}: ${service}\n${en?'Name':'Nombre'}: ${data.get('nombre')}\n${en?'Email':'Correo'}: ${data.get('correo')}\n\n${en?'Project idea':'Idea del proyecto'}\n${data.get('mensaje')}\n`;
-  const url=URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));
-  const link=document.createElement('a');
-  link.href=url;link.download='trazora-project-brief.txt';document.body.append(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-  status.textContent=en?'Your brief is ready. Check your downloads; no message was sent.':'Tu borrador está listo. Revisa tus descargas; no se envió ningún mensaje.';
+const prepared=document.querySelector('#prepared-consultation');
+const whatsappDraft=document.querySelector('#continue-whatsapp');
+function resetConsultation(){
+ prepared.hidden=true;whatsappDraft.removeAttribute('href');status.textContent='';
+}
+function readBrief(){
+ const en=document.documentElement.lang==='en';
+ for(const name of ['nombre','mensaje']){
+  const field=form.elements.namedItem(name);
+  field.setCustomValidity(field.value.trim()?'':(en?'Please complete this field.':'Completa este campo.'));
+ }
+ if(!form.reportValidity())return null;
+ const data=new FormData(form);
+ const service=form.querySelector('[name="servicio"]').selectedOptions[0].textContent;
+ const email=String(data.get('correo')||'').trim();
+ const greeting=en?'Hi Javier! I would like to discuss a website project.':'¡Hola, Javier! Me gustaría conversar sobre un proyecto web.';
+ return `${greeting}\n\n${en?'Service':'Servicio'}: ${service}\n${en?'Name':'Nombre'}: ${String(data.get('nombre')).trim()}${email?'\n'+(en?'Email':'Correo')+': '+email:''}\n\n${en?'My idea':'Mi idea'}:\n${String(data.get('mensaje')).trim()}`;
+}
+form.addEventListener('input',event=>{event.target.setCustomValidity?.('');resetConsultation()});
+form.addEventListener('change',resetConsultation);
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const brief=readBrief();if(!brief)return;
+ document.querySelector('#consultation-text').textContent=brief;
+ whatsappDraft.href='https://wa.me/50761713656?text='+encodeURIComponent(brief);
+ prepared.hidden=false;
+ status.textContent=document.documentElement.lang==='en'?'Review your draft below. Nothing has been sent.':'Revisa tu consulta abajo. Todavía no se ha enviado nada.';
+ whatsappDraft.focus({preventScroll:true});
+});
+document.querySelector('#download-brief').addEventListener('click',()=>{
+ const brief=readBrief();if(!brief)return;
+ const url=URL.createObjectURL(new Blob(['OMEGAOWN\n\n'+brief],{type:'text/plain;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download='omegaown-project-brief.txt';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
 const translations = {
@@ -78,14 +97,34 @@ Object.assign(translations,{
  'Guardar mi idea':'Save my idea',
  'Descarga un resumen en tu dispositivo. Este formulario no envía mensajes.':'Download a brief to your device. This form does not send messages.'
 });
+Object.assign(translations,{
+ 'Detrás de OmegaOwn':'Behind OmegaOwn','Hola, ¿qué tal?':'Hi there!','Soy Javier.':'I’m Javier.',
+ 'Hablemos de tu idea':'Let’s talk about your idea',
+ 'Soy desarrollador de páginas web y la persona detrás de OmegaOwn.':'I’m a web developer and the person behind OmegaOwn.',
+ 'Me gusta dar forma a ideas y convertirlas en páginas claras, atractivas y cómodas de usar. Busco que cada proyecto refleje la personalidad de quien está detrás y ayude a presentar lo que ofrece.':'I enjoy shaping ideas into clear, engaging websites that feel easy to use. I want each project to reflect the personality behind it and help people understand what it offers.',
+ 'Mi enfoque reúne diseño, desarrollo y mejora continua: escuchar lo que necesitas, cuidar los detalles y construir una presencia digital que pueda evolucionar contigo.':'My approach brings together design, development and ongoing improvement: listening to what you need, caring about the details and building a digital presence that can evolve with you.',
+ 'Así damos forma a tu web.':'How we shape your website.',
+ 'Un punto de partida claro, con decisiones que revisamos juntos.':'A clear starting point, with decisions we review together.',
+ 'Entender tu idea':'Understand your idea','Diseñar y revisar':'Design and review','Preparar y publicar':'Prepare and launch',
+ 'Conversamos sobre tu negocio, a quién quieres llegar y qué necesita hacer tu página. Definimos el contenido y el alcance antes de empezar.':'We discuss your business, who you want to reach and what your website needs to do. We agree on content and scope before starting.',
+ 'Preparo la estructura y el diseño para revisarlos contigo. Ajustamos textos, imágenes y navegación para que todo tenga sentido.':'I prepare the structure and design for us to review together. We refine copy, images and navigation so everything makes sense.',
+ 'Desarrollo la página, revisamos cómo se ve en distintos tamaños y preparo su publicación. Las mejoras y el mantenimiento se acuerdan según lo que necesites.':'I develop the website, we review it on different screen sizes and I prepare its launch. Improvements and maintenance are agreed around your needs.',
+ 'Ampliar vista':'Expand preview','Desliza para explorar la captura.':'Scroll to explore the screenshot.','Abrir la web actual':'Open the current website',
+ 'Tu negocio, tus objetivos y lo que imaginas. Prepara tu consulta, revísala y continúa la conversación por WhatsApp.':'Your business, your goals and what you have in mind. Prepare your inquiry, review it and continue the conversation on WhatsApp.',
+ 'Correo (opcional)':'Email (optional)','Preparar consulta':'Prepare inquiry','Tu consulta está lista para revisar:':'Your inquiry is ready to review:',
+ 'Continuar por WhatsApp':'Continue on WhatsApp','Descargar resumen':'Download brief',
+ 'Preparar la consulta no envía mensajes. Al abrir WhatsApp podrás editarla y enviarla tú.':'Preparing your inquiry does not send a message. In WhatsApp, you can edit it and send it yourself.'
+});
 const textNodes=[];
-const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement.closest('script,style,#language-toggle,.preview-state')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(node){return node.parentElement.closest('script,style,#language-toggle,.preview-state,#preview-live')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
 while(walker.nextNode()){const node=walker.currentNode;const key=node.textContent.trim();if(translations[key]) textNodes.push({node,spanish:node.textContent,english:node.textContent.replace(key,translations[key])});}
 const languageButton=document.querySelector('#language-toggle');
-function setLanguage(language){
+function setLanguage(language,remember=false){
+ if(remember){try{localStorage.setItem('omegaown-language',language)}catch{}}
+ resetConsultation();
  document.documentElement.lang=language;
- document.title=language==='en'?'Trazora Web Studio — Web Design & SEO in Panama':'Trazora Web Studio — Diseño web y SEO en Panamá';
- document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore Trazora Web Studio and our Nutrivia project.':'Diseño web, desarrollo adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce Trazora Web Studio y nuestro proyecto Nutrivia.';
+ document.title=language==='en'?'OmegaOwn — Web Design & SEO in Panama':'OmegaOwn — Diseño web y SEO en Panamá';
+ document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore OmegaOwn and our Nutrivia project.':'Diseño web, desarrollo adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce OmegaOwn y nuestro proyecto Nutrivia.';
  document.querySelector('#menu').setAttribute('aria-label',language==='en'?'Main navigation':'Navegación principal');
  document.querySelector('.service-list').setAttribute('aria-label',language==='en'?'Services':'Servicios');
  document.querySelector('.tech-icons').setAttribute('aria-label',language==='en'?'Web technologies':'Tecnologías web');
@@ -98,43 +137,61 @@ function setLanguage(language){
  document.querySelector('[name="nombre"]').placeholder=language==='en'?'Your name':'Tu nombre';
  document.querySelector('[name="mensaje"]').placeholder=language==='en'?'I need a website for…':'Quiero una página para…';
  document.querySelector('[name="correo"]').placeholder=language==='en'?'you@example.com':'tu@correo.com';
- document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'Trazora Web Studio, home':'Trazora Web Studio, inicio');
- document.querySelector('.footer-icon[href^="mailto:"]').setAttribute('aria-label',language==='en'?'Email Trazora':'Enviar correo a Trazora');
+ document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'OmegaOwn, home':'OmegaOwn, inicio');
+ document.querySelector('.footer-icon[href^="mailto:"]').setAttribute('aria-label',language==='en'?'Email OmegaOwn':'Enviar correo a OmegaOwn');
  document.querySelector('.footer-icon[href^="https://www.instagram"]').setAttribute('aria-label',language==='en'?'Javier’s Instagram':'Instagram de Javier');
  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link=>link.setAttribute('aria-label',language==='en'?'Chat on WhatsApp':'Conversar por WhatsApp'));
+ document.querySelector('#preview-open').setAttribute('aria-label',language==='en'?'Expand Nutrivia preview':'Ampliar la vista de Nutrivia');
+ document.querySelector('#preview-close').setAttribute('aria-label',language==='en'?'Close expanded preview':'Cerrar vista ampliada');
+ document.querySelector('.expanded-image').setAttribute('aria-label',language==='en'?'Expanded screenshot of Nutrivia':'Captura ampliada de Nutrivia');
  updatePreviewLabel();
- status.textContent='';
 }
-languageButton.addEventListener('click',()=>setLanguage(document.documentElement.lang==='en'?'es':'en'));
-setLanguage('en');
+languageButton.addEventListener('click',()=>setLanguage(document.documentElement.lang==='en'?'es':'en',true));
+let initialLanguage='en';
+try{const saved=localStorage.getItem('omegaown-language');if(saved==='es'||saved==='en')initialLanguage=saved}catch{}
+setLanguage(initialLanguage);
 
 document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{
- form.querySelector('[name="servicio"]').value=link.dataset.service;
+ form.querySelector('[name="servicio"]').value=link.dataset.service;resetConsultation();
 }));
 
-// The embedded site is intentionally kept in Spanish and is loaded near the project.
+// The lightweight screenshot is the default; the full site loads only on request.
 const stage=document.querySelector('.preview-stage');
 const liveFrame=document.querySelector('.live-preview');
+const liveButton=document.querySelector('#preview-live');
 function updatePreviewLabel(){
  const live=document.querySelector('.preview-stage').classList.contains('is-live');
  const en=document.documentElement.lang==='en';
- document.querySelector('.preview-state').textContent=live?(en?'Live website · Spanish':'Sitio en vivo · Español'):(en?'Nutrivia preview · Spanish':'Vista de Nutrivia en español');
+ const button=document.querySelector('#preview-live');
+ document.querySelector('.preview-state').textContent=live?(en?'Live website · Spanish':'Sitio en vivo · Español'):(en?'Lightweight preview · Spanish':'Vista ligera · Español');
+ button.textContent=button.disabled?(en?'Loading…':'Cargando…'):(live?(en?'Reload live view':'Recargar vista en vivo'):(en?'View live website':'Ver web en vivo'));
 }
 new ResizeObserver(entries=>{
  stage.style.setProperty('--preview-scale',String(entries[0].contentRect.width/1440));
 }).observe(stage);
+let liveTimeout;
 liveFrame.addEventListener('load',()=>{
  if(!liveFrame.getAttribute('src'))return;
+ clearTimeout(liveTimeout);liveButton.disabled=false;
  stage.classList.add('is-live');
  document.querySelector('.project-showcase').classList.add('has-live-preview');
  updatePreviewLabel();
 });
-const liveObserver=new IntersectionObserver(entries=>{
- if(!entries[0].isIntersecting)return;
+liveButton.addEventListener('click',()=>{
+ liveButton.disabled=true;updatePreviewLabel();
  liveFrame.src=liveFrame.dataset.src;
- liveObserver.disconnect();
-},{rootMargin:'250px'});
-liveObserver.observe(stage);
+ liveTimeout=setTimeout(()=>{
+  if(!liveButton.disabled)return;
+  liveButton.disabled=false;updatePreviewLabel();
+  document.querySelector('.preview-state').textContent=document.documentElement.lang==='en'?'Preview unavailable. Use Explore website.':'Vista no disponible. Usa Explorar sitio.';
+ },15000);
+});
+const previewDialog=document.querySelector('#preview-dialog');
+function openPreview(){previewDialog.showModal()}
+document.querySelector('#preview-open').addEventListener('click',openPreview);
+document.querySelector('#preview-expand').addEventListener('click',openPreview);
+document.querySelector('#preview-close').addEventListener('click',()=>previewDialog.close());
+previewDialog.addEventListener('click',event=>{if(event.target===previewDialog)previewDialog.close()});
 
 const projectMotionObserver=new IntersectionObserver(entries=>{
  for(const entry of entries)entry.target.classList.toggle('project-in-view',entry.isIntersecting);
