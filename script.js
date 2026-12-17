@@ -259,11 +259,5 @@ if(contactNight){
  const restContactNight=()=>contactNight.classList.toggle('is-resting',document.hidden);
  document.addEventListener('visibilitychange',restContactNight);
  restContactNight();
- const contactIntro=document.querySelector('.contact-layout>div:first-child');
- const placeNightScene=()=>{
-  const email=document.querySelector('.contact-direct');
-  const section=document.querySelector('#contacto');
-  contactNight.style.setProperty('--scene-top',`${email.getBoundingClientRect().bottom-section.getBoundingClientRect().top+18}px`);
- };
- new ResizeObserver(placeNightScene).observe(contactIntro);
+
 }
