@@ -249,3 +249,14 @@ contactShortcutObserver.observe(document.querySelector('.studio-footer'));
 const revealTargets=document.querySelectorAll('.about-content,.tech-icons,.project,.contact-layout');
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');revealObserver.unobserve(entry.target)}}),{threshold:.08});
 revealTargets.forEach(el=>{el.classList.add('reveal');revealObserver.observe(el)});
+
+const contactNight=document.querySelector('.contact-night');
+if(contactNight){
+ const nightObserver=new IntersectionObserver(entries=>{
+  contactNight.classList.toggle('is-awake',entries[0].isIntersecting);
+ },{threshold:0});
+ nightObserver.observe(contactNight);
+ const restContactNight=()=>contactNight.classList.toggle('is-resting',document.hidden);
+ document.addEventListener('visibilitychange',restContactNight);
+ restContactNight();
+}
