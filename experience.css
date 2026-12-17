@@ -17,11 +17,12 @@
 
 /* One shared timeline keeps flight, landing, wings and head turns together. */
 .contact-night{--owl-cycle:24s;position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:layout paint}
-.contact-game{position:absolute;inset:auto 0 12px;height:190px}.contact-ground{position:absolute;bottom:0;width:100%;height:30px;opacity:.5}.contact-tree{position:absolute;left:calc(32% + 8px);bottom:22px;width:140px;height:170px;opacity:.62}
+.contact-layout>div:first-child{padding-bottom:280px}
+.contact-game{position:absolute;left:7%;bottom:24px;width:42%;height:250px;container-type:inline-size;overflow:hidden;border:1px solid #b17b9250;border-radius:10px;background:linear-gradient(160deg,#16111ee6,#24121b99);box-shadow:inset 0 1px #ffffff04,0 18px 50px #0002}.contact-ground{position:absolute;bottom:0;width:100%;height:30px;opacity:.5}.contact-tree{position:absolute;left:calc(32% + 8px);bottom:22px;width:140px;height:170px;opacity:.62}
 .contact-owl{position:absolute;width:84px;height:70px;left:-90px;bottom:128px;opacity:.85;animation:owl-journey var(--owl-cycle) linear -2s infinite}
 
-.contact-wing{transform-origin:49px 59px;animation:owl-wing-story var(--owl-cycle) steps(1,end) -2s infinite}
-.contact-owl-head{transform-origin:66px 43px;animation:owl-head-tilt var(--owl-cycle) steps(3,end) -2s infinite}
+.contact-wing{transform-origin:49px 59px;animation:owl-wing-story var(--owl-cycle) linear -2s infinite}
+.contact-owl-head{transform-origin:66px 43px;animation:owl-head-tilt var(--owl-cycle) ease-in-out -2s infinite}
 .contact-head-side{animation:owl-side-view var(--owl-cycle) ease-in-out -2s infinite}
 .contact-head-front{opacity:0;animation:owl-front-view var(--owl-cycle) ease-in-out -2s infinite}
 .contact-owl-eyes{transform-box:fill-box;transform-origin:center;animation:owl-perch-blink var(--owl-cycle) linear -2s infinite}
@@ -40,12 +41,35 @@
 .contact-fireflies i:nth-child(11){--i:11;animation-delay:-11s}
 .contact-fireflies i:nth-child(12){--i:12;animation-delay:-12s}
 .contact-night.contact-night:not(.is-awake) *,.contact-night.contact-night.is-resting *{animation-play-state:paused!important}
-@keyframes owl-journey{0%{transform:translate(0,-25px)}15%{transform:translate(calc(18vw + 90px),-85px)}28%{transform:translate(calc(42vw + 90px),-25px)}38%{transform:translate(calc(32vw + 90px),-45px)}45%,75%{transform:translate(calc(32vw + 90px),0)}83%{transform:translate(calc(48vw + 90px),-65px)}92%{transform:translate(calc(78vw + 90px),-20px)}100%{transform:translate(calc(100vw + 180px),-70px)}}
+@keyframes owl-journey{0%{transform:translate(0,-25px)}15%{transform:translate(calc(18cqw + 90px),-35px)}28%{transform:translate(calc(42cqw + 90px),-25px)}38%{transform:translate(calc(32cqw + 90px),-20px)}45%,75%{transform:translate(calc(32cqw + 90px),0)}83%{transform:translate(calc(48cqw + 90px),-30px)}92%{transform:translate(calc(78cqw + 90px),-20px)}100%{transform:translate(calc(100cqw + 180px),-35px)}}
 @keyframes owl-side-view{0%,52%,73%,100%{opacity:1;transform:scaleX(1)}56%,69%{opacity:0;transform:scaleX(.65)}}
 @keyframes owl-front-view{0%,52%,73%,100%{opacity:0;transform:scaleX(.65)}56%,69%{opacity:1;transform:scaleX(1)}}
 @keyframes owl-head-tilt{0%,56%,69%,100%{transform:rotate(0)}59%,64%{transform:rotate(17deg)}}
 @keyframes owl-perch-blink{0%,61%,63%,100%{transform:scaleY(1)}62%{transform:scaleY(.08)}}
 @keyframes owl-dust{from{opacity:.2;transform:translateY(5px)}to{opacity:.65;transform:translateY(-9px)}}
-@keyframes owl-wing-story{0%{transform:rotate(-55deg)}1%{transform:rotate(-55deg)}2%{transform:rotate(45deg)}3%{transform:rotate(45deg)}4%{transform:rotate(-55deg)}5%{transform:rotate(-55deg)}6%{transform:rotate(45deg)}7%{transform:rotate(45deg)}8%{transform:rotate(-55deg)}9%{transform:rotate(-55deg)}10%{transform:rotate(45deg)}11%{transform:rotate(45deg)}12%{transform:rotate(-55deg)}13%{transform:rotate(-55deg)}14%{transform:rotate(45deg)}15%{transform:rotate(45deg)}16%{transform:rotate(-55deg)}17%{transform:rotate(-55deg)}18%{transform:rotate(45deg)}19%{transform:rotate(45deg)}20%{transform:rotate(-55deg)}21%{transform:rotate(-55deg)}22%{transform:rotate(45deg)}23%{transform:rotate(45deg)}24%{transform:rotate(-55deg)}25%{transform:rotate(-55deg)}26%{transform:rotate(45deg)}27%{transform:rotate(45deg)}28%{transform:rotate(-55deg)}29%{transform:rotate(-55deg)}30%{transform:rotate(45deg)}31%{transform:rotate(45deg)}32%{transform:rotate(-55deg)}33%{transform:rotate(-55deg)}34%{transform:rotate(45deg)}35%{transform:rotate(45deg)}36%{transform:rotate(-55deg)}37%{transform:rotate(-55deg)}38%{transform:rotate(45deg)}39%{transform:rotate(45deg)}40%{transform:rotate(-55deg)}41%{transform:rotate(-55deg)}42%{transform:rotate(45deg)}43%{transform:rotate(45deg)}44%{transform:rotate(-55deg)}45%{transform:rotate(-115deg) scale(.65)}46%{transform:rotate(-115deg) scale(.65)}47%{transform:rotate(-115deg) scale(.65)}48%{transform:rotate(-115deg) scale(.65)}49%{transform:rotate(-115deg) scale(.65)}50%{transform:rotate(-115deg) scale(.65)}51%{transform:rotate(-115deg) scale(.65)}52%{transform:rotate(-115deg) scale(.65)}53%{transform:rotate(-115deg) scale(.65)}54%{transform:rotate(-115deg) scale(.65)}55%{transform:rotate(-115deg) scale(.65)}56%{transform:rotate(-115deg) scale(.65)}57%{transform:rotate(-115deg) scale(.65)}58%{transform:rotate(-115deg) scale(.65)}59%{transform:rotate(-115deg) scale(.65)}60%{transform:rotate(-115deg) scale(.65)}61%{transform:rotate(-115deg) scale(.65)}62%{transform:rotate(-115deg) scale(.65)}63%{transform:rotate(-115deg) scale(.65)}64%{transform:rotate(-115deg) scale(.65)}65%{transform:rotate(-115deg) scale(.65)}66%{transform:rotate(-115deg) scale(.65)}67%{transform:rotate(-115deg) scale(.65)}68%{transform:rotate(-115deg) scale(.65)}69%{transform:rotate(-115deg) scale(.65)}70%{transform:rotate(-115deg) scale(.65)}71%{transform:rotate(-115deg) scale(.65)}72%{transform:rotate(-115deg) scale(.65)}73%{transform:rotate(-115deg) scale(.65)}74%{transform:rotate(-115deg) scale(.65)}75%{transform:rotate(-115deg) scale(.65)}76%{transform:rotate(-55deg)}77%{transform:rotate(-55deg)}78%{transform:rotate(45deg)}79%{transform:rotate(45deg)}80%{transform:rotate(-55deg)}81%{transform:rotate(-55deg)}82%{transform:rotate(45deg)}83%{transform:rotate(45deg)}84%{transform:rotate(-55deg)}85%{transform:rotate(-55deg)}86%{transform:rotate(45deg)}87%{transform:rotate(45deg)}88%{transform:rotate(-55deg)}89%{transform:rotate(-55deg)}90%{transform:rotate(45deg)}91%{transform:rotate(45deg)}92%{transform:rotate(-55deg)}93%{transform:rotate(-55deg)}94%{transform:rotate(45deg)}95%{transform:rotate(45deg)}96%{transform:rotate(-55deg)}97%{transform:rotate(-55deg)}98%{transform:rotate(45deg)}99%{transform:rotate(45deg)}100%{transform:rotate(-55deg)}}
-@media(max-width:700px){.contact-game{top:var(--scene-top,500px);bottom:auto}.contact-layout>div:first-child{padding-bottom:210px}.contact-tree{left:calc(32% + 8px)}}
+@keyframes owl-wing-story{0%{transform:rotate(-55deg)}2%{transform:rotate(45deg)}4%{transform:rotate(-55deg)}6%{transform:rotate(45deg)}8%{transform:rotate(-55deg)}10%{transform:rotate(45deg)}12%{transform:rotate(-55deg)}14%{transform:rotate(45deg)}16%{transform:rotate(-55deg)}18%{transform:rotate(45deg)}20%{transform:rotate(-55deg)}22%{transform:rotate(45deg)}24%{transform:rotate(-55deg)}26%{transform:rotate(45deg)}28%{transform:rotate(-55deg)}30%{transform:rotate(45deg)}32%{transform:rotate(-55deg)}34%{transform:rotate(45deg)}36%{transform:rotate(-55deg)}38%{transform:rotate(45deg)}40%{transform:rotate(-55deg)}42%{transform:rotate(45deg)}44%{transform:rotate(-55deg)}76%{transform:rotate(-55deg)}78%{transform:rotate(45deg)}80%{transform:rotate(-55deg)}82%{transform:rotate(45deg)}84%{transform:rotate(-55deg)}86%{transform:rotate(45deg)}88%{transform:rotate(-55deg)}90%{transform:rotate(45deg)}92%{transform:rotate(-55deg)}94%{transform:rotate(45deg)}96%{transform:rotate(-55deg)}98%{transform:rotate(45deg)}100%{transform:rotate(-55deg)}45%,75%{transform:rotate(-115deg) scale(.65)}}
+@media(max-width:700px){.contact-game{top:var(--scene-top,500px);bottom:auto;width:86%}.contact-layout>div:first-child{padding-bottom:280px}.contact-tree{left:calc(32% + 8px)}}
 @media(prefers-reduced-motion:reduce){.contact-night{--owl-cycle:36s}.contact-fireflies i{animation:none;opacity:.25}}
+
+.contact-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.contact-stars{position:absolute;inset:0;animation:night-stars-drift 24s ease-in-out infinite alternate}
+.contact-stars i{position:absolute;width:2px;height:2px;background:#eed6b6;box-shadow:0 0 5px #d9bd9055;animation:night-twinkle 4s ease-in-out infinite alternate}
+.contact-stars i:nth-child(1){left:9%;top:18%;animation-delay:-0.7s}
+.contact-stars i:nth-child(2){left:22%;top:31%;animation-delay:-1.4s}
+.contact-stars i:nth-child(3){left:35%;top:9%;animation-delay:-2.0999999999999996s}
+.contact-stars i:nth-child(4){left:48%;top:25%;animation-delay:-2.8s}
+.contact-stars i:nth-child(5){left:62%;top:13%;animation-delay:-3.5s}
+.contact-stars i:nth-child(6){left:76%;top:35%;animation-delay:-4.199999999999999s}
+.contact-stars i:nth-child(7){left:88%;top:18%;animation-delay:-4.8999999999999995s}
+.contact-stars i:nth-child(8){left:17%;top:47%;animation-delay:-5.6s}
+.contact-stars i:nth-child(9){left:55%;top:41%;animation-delay:-6.3s}
+.contact-stars i:nth-child(10){left:93%;top:51%;animation-delay:-7.0s}
+.contact-stars i:nth-child(3n){width:3px;height:3px;box-shadow:0 -2px #eed6b655,0 2px #eed6b655,2px 0 #eed6b655,-2px 0 #eed6b655}
+.contact-cloud{position:absolute;left:-100px;width:100px;height:36px;color:#ae8ba9;opacity:.13;animation:night-cloud-drift 36s linear -9s infinite}
+.cloud-one{top:26px}.cloud-two{top:83px;width:75px;opacity:.08;animation-duration:49s;animation-delay:-31s}
+.contact-head-idle{transform-origin:66px 48px;animation:night-owl-idle 3.8s ease-in-out infinite}
+@keyframes night-cloud-drift{from{transform:translateX(0)}to{transform:translateX(calc(100cqw + 210px))}}
+@keyframes night-stars-drift{from{transform:translate(0,0)}to{transform:translate(-7px,3px)}}
+@keyframes night-twinkle{from{opacity:.2}to{opacity:.75}}
+@keyframes night-owl-idle{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-.8px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.contact-cloud{animation-duration:65s}.contact-stars{animation-duration:45s}.contact-head-idle{animation-duration:7s}}
