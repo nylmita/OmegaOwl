@@ -44,7 +44,7 @@ function readBrief(){
  const data=new FormData(form);
  const service=form.querySelector('[name="servicio"]').selectedOptions[0].textContent;
  const email=String(data.get('correo')||'').trim();
- const greeting=en?'Hi Javier! I would like to discuss a website project.':'¡Hola, Javier! Me gustaría conversar sobre un proyecto web.';
+ const greeting=en?'Hi Javier! I would like to discuss a project.':'¡Hola, Javier! Me gustaría conversar sobre un proyecto.';
  return `${greeting}\n\n${en?'Service':'Servicio'}: ${service}\n${en?'Name':'Nombre'}: ${String(data.get('nombre')).trim()}${email?'\n'+(en?'Email':'Correo')+': '+email:''}\n\n${en?'My idea':'Mi idea'}:\n${String(data.get('mensaje')).trim()}`;
 }
 form.addEventListener('input',event=>{event.target.setCustomValidity?.('');resetConsultation()});
@@ -110,6 +110,47 @@ const translations = {
   "Conversamos sobre tu negocio, a quién quieres llegar y qué necesita hacer tu página. Definimos el contenido y el alcance antes de empezar.": "We discuss your business, who you want to reach and what your website needs to do. We agree on the content and scope before starting.",
   "Preparo la estructura y el diseño para revisarlos contigo. Ajustamos textos, imágenes y navegación para que todo tenga sentido.": "I prepare the structure and design for us to review together. We refine the copy, images and navigation so everything works together.",
   "Desarrollo la página, revisamos cómo se ve y funciona en distintos dispositivos y preparo su publicación. Acordamos las mejoras y el mantenimiento según lo que necesites.": "I develop the website, we review how it looks and works on different devices, and I prepare it for launch. We agree on improvements and maintenance based on your needs.",
+  "Lo que puedo crear para tu marca.": "What I can create for your brand.",
+  "Tres direcciones de diseño para profesionales, empresas y marcas personales. Conceptos de muestra con nombres ficticios.": "Three design directions for professionals, companies and personal brands. Sample concepts using fictional names.",
+  "El valor de": "The value of",
+  "una buena": "a good",
+  "decisión.": "decision.",
+  "Conoce la firma": "Explore the firm",
+  "Derecho corporativo · Patrimonio · Asesoría": "Corporate law · Private wealth · Advisory",
+  "Profesionales y firmas": "Professionals & firms",
+  "Una presencia que transmite confianza.": "A presence that inspires confidence.",
+  "Una web para una firma de abogados: especialidades claras, presentación del equipo y solicitudes de consulta.": "A law firm website with clear practice areas, team profiles and consultation requests.",
+  "Quiero una web profesional": "I need a professional website",
+  "ARQUITECTURA": "ARCHITECTURE",
+  "Espacios con": "Spaces with",
+  "otra perspectiva.": "a new perspective.",
+  "Proyectos · Estudio · Contacto": "Projects · Studio · Contact",
+  "Empresas y equipos": "Companies & teams",
+  "Tu empresa, presentada con claridad.": "Your company, clearly presented.",
+  "Una web corporativa para arquitectura o ingeniería: servicios, portafolio de proyectos y contacto comercial.": "A corporate website for architecture or engineering, featuring services, a project portfolio and business inquiries.",
+  "Hablemos de tu empresa": "Let’s talk about your company",
+  "Marca personal y redes": "Personal brands & social media",
+  "Tu identidad, más allá de la web.": "Your identity, beyond your website.",
+  "Una propuesta para consultores, creadores y profesionales independientes: web personal y contenido visual que mantiene una misma identidad.": "A concept for consultants, creators and independent professionals: a personal website and visual content with a consistent identity.",
+  "Diseñemos tu contenido": "Let’s design your content",
+  "ELENA / CONSULTORÍA": "ELENA / CONSULTING",
+  "Tu próxima": "Your next",
+  "gran idea": "big idea",
+  "empieza": "starts",
+  "contigo.": "with you.",
+  "ESTRATEGIA CON PROPÓSITO": "STRATEGY WITH PURPOSE",
+  "Menos ruido.": "Less noise.",
+  "Más dirección.": "More direction.",
+  "CLARIDAD PARA TU MARCA": "CLARITY FOR YOUR BRAND",
+  "Hagamos": "Let’s make",
+  "espacio": "room",
+  "para crecer.": "to grow.",
+  "CONVERSEMOS": "LET’S TALK",
+  "Estas propuestas ilustran posibilidades de diseño. No representan clientes reales ni proyectos contratados.": "These concepts illustrate design possibilities. They do not represent real clients or commissioned projects.",
+  "Diseño de contenido para redes": "Social media content design",
+  "Posts, carruseles, historias y banners con una identidad visual coherente para presentar tu marca y comunicar lo que ofreces.": "Posts, carousels, stories and banners with a consistent visual identity to introduce your brand and communicate what you offer.",
+  "Creemos tus publicaciones": "Let’s create your posts",
+  "Posts y contenido para redes": "Posts & social media content",
   "Proyecto destacado.": "Featured project.",
   "Sitio de nutrición y bienestar de la Lic. Viannette Lima. Servicios, catálogo de productos y contenidos en español, con una identidad cálida y cercana.": "A nutrition and wellness website for Viannette Lima, featuring services, a product catalog and Spanish-language content with a warm, approachable design.",
   "Ver proyecto": "View project",
@@ -158,11 +199,10 @@ function setLanguage(language,remember=false){
  document.documentElement.lang=language;
  updateMenuLabel();
  document.title=language==='en'?'OmegaOwl — Web Design & SEO in Panama':'OmegaOwl — Diseño web y SEO en Panamá';
- document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive web development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore OmegaOwl and my Nutrivia project.':'Diseño y desarrollo web adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce OmegaOwl y mi proyecto Nutrivia.';
+ document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive web development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore website concepts and social media design.':'Diseño y desarrollo web adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce conceptos de páginas web y diseño para redes sociales.';
  document.querySelector('#menu').setAttribute('aria-label',language==='en'?'Main navigation':'Navegación principal');
  document.querySelector('.service-list').setAttribute('aria-label',language==='en'?'Services':'Servicios');
  document.querySelector('.tech-icons').setAttribute('aria-label',language==='en'?'Web technologies':'Tecnologías web');
- document.querySelector('.project-screenshot').alt=language==='en'?'Actual Nutrivia homepage in Spanish, with its original logo and photograph of Viannette Lima.':'Captura real de Nutrivia: logo original, portada en español y fotografía de la Lic. Viannette Lima.';
  for(const item of textNodes)item.node.textContent=language==='en'?item.english:item.spanish;
  languageButton.querySelector('img').src=language==='en'?'assets/flag-es.svg':'assets/flag-us.svg';
  languageButton.title=language==='en'?'Español':'English';
@@ -174,12 +214,6 @@ function setLanguage(language,remember=false){
  document.querySelector('.footer-icon[href^="mailto:"]').setAttribute('aria-label',language==='en'?'Email OmegaOwl':'Enviar correo a OmegaOwl');
  document.querySelector('.footer-icon[href^="https://www.instagram"]').setAttribute('aria-label',language==='en'?'Javier’s Instagram':'Instagram de Javier');
  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link=>link.setAttribute('aria-label',language==='en'?'Chat on WhatsApp':'Conversar por WhatsApp'));
- document.querySelector('#preview-open').setAttribute('aria-label',language==='en'?'Expand Nutrivia preview':'Ampliar la vista de Nutrivia');
- document.querySelector('#preview-close').setAttribute('aria-label',language==='en'?'Close expanded preview':'Cerrar vista ampliada');
- document.querySelector('.expanded-image').setAttribute('aria-label',language==='en'?'Expanded screenshot of Nutrivia':'Captura ampliada de Nutrivia');
- document.querySelector('.live-preview').title=language==='en'?'Live Nutrivia homepage in Spanish':'Portada de Nutrivia en vivo, en español';
- document.querySelector('.expanded-image img').alt=language==='en'?'Nutrivia homepage in Spanish, with its logo and a photograph of Viannette Lima.':'Portada de Nutrivia en español, con el logo y la fotografía de Viannette Lima.';
- updatePreviewLabel();
 }
 languageButton.addEventListener('click',()=>setLanguage(document.documentElement.lang==='en'?'es':'en',true));
 let initialLanguage='en';
@@ -189,49 +223,6 @@ setLanguage(initialLanguage);
 document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{
  form.querySelector('[name="servicio"]').value=link.dataset.service;resetConsultation();
 }));
-
-// The lightweight screenshot is the default; the full site loads only on request.
-const stage=document.querySelector('.preview-stage');
-const liveFrame=document.querySelector('.live-preview');
-const liveButton=document.querySelector('#preview-live');
-function updatePreviewLabel(){
- const live=document.querySelector('.preview-stage').classList.contains('is-live');
- const en=document.documentElement.lang==='en';
- const button=document.querySelector('#preview-live');
- document.querySelector('.preview-state').textContent=live?(en?'Live website · Spanish':'Sitio en vivo · En español'):(en?'Nutrivia preview · Spanish':'Vista previa de Nutrivia · En español');
- button.textContent=button.disabled?(en?'Loading…':'Cargando…'):(live?(en?'Reload live view':'Recargar vista en vivo'):(en?'View live website':'Ver web en vivo'));
-}
-new ResizeObserver(entries=>{
- stage.style.setProperty('--preview-scale',String(entries[0].contentRect.width/1440));
-}).observe(stage);
-let liveTimeout;
-liveFrame.addEventListener('load',()=>{
- if(!liveFrame.getAttribute('src'))return;
- clearTimeout(liveTimeout);liveButton.disabled=false;
- stage.classList.add('is-live');
- document.querySelector('.project-showcase').classList.add('has-live-preview');
- updatePreviewLabel();
-});
-liveButton.addEventListener('click',()=>{
- liveButton.disabled=true;updatePreviewLabel();
- liveFrame.src=liveFrame.dataset.src;
- liveTimeout=setTimeout(()=>{
-  if(!liveButton.disabled)return;
-  liveButton.disabled=false;updatePreviewLabel();
-  document.querySelector('.preview-state').textContent=document.documentElement.lang==='en'?'The preview is unavailable. Select “Explore the website” to open Nutrivia.':'La vista previa no está disponible. Selecciona «Explorar sitio» para abrir Nutrivia.';
- },15000);
-});
-const previewDialog=document.querySelector('#preview-dialog');
-function openPreview(){previewDialog.showModal()}
-document.querySelector('#preview-open').addEventListener('click',openPreview);
-document.querySelector('#preview-expand').addEventListener('click',openPreview);
-document.querySelector('#preview-close').addEventListener('click',()=>previewDialog.close());
-previewDialog.addEventListener('click',event=>{if(event.target===previewDialog)previewDialog.close()});
-
-const projectMotionObserver=new IntersectionObserver(entries=>{
- for(const entry of entries)entry.target.classList.toggle('project-in-view',entry.isIntersecting);
-},{rootMargin:'100px'});
-projectMotionObserver.observe(document.querySelector('.nutrivia-project'));
 
 // Keep the floating contact shortcut out of the hero, services and project.
 const floatingWhatsapp=document.querySelector('.whatsapp-float');
