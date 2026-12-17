@@ -15,24 +15,28 @@
 @media(max-width:600px){.header nav{gap:0}.header nav a{justify-content:center;min-width:44px;font-size:11.5px;padding:10px 2px}.footer-connections{gap:24px}.footer-icon>span:not(.sr-only){font-size:10px}.personal h2{font-size:40px}}
 @media(max-width:360px){.header nav a{font-size:10.5px}.preview-controls button{font-size:10px;padding:9px 7px}.preview-note>a{margin-left:0}.personal-signature{font-size:10px}.personal-signature>span{padding:0 5px}.continue-whatsapp{font-size:12px}}
 
-/* A small night scene occupies the quiet space beside the inquiry form. */
-.contact-night{position:relative;isolation:isolate;pointer-events:none;height:210px;max-width:430px;margin:22px 0 -18px;overflow:hidden;contain:layout paint}
+/* The owl flies behind the content, without adding an empty layout row. */
+.contact-night{position:absolute;inset:0;z-index:-1;isolation:isolate;pointer-events:none;overflow:hidden;contain:layout paint}
 .contact-night:before{content:'';position:absolute;inset:8% 10%;background:radial-gradient(ellipse,#a8617720,transparent 67%)}
-.contact-owl{position:absolute;height:220px;width:264px;left:50%;bottom:-10px;transform:translateX(-50%);filter:drop-shadow(0 0 16px #d5ac5a08)}
+.contact-owl{position:absolute;height:400px;width:650px;left:25%;bottom:-20px;transform:translateX(-50%);opacity:.48;filter:drop-shadow(0 0 16px #d5ac5a08)}
+.contact-wing{transform-origin:0 0;animation:contact-wingbeat 4.6s cubic-bezier(.45,0,.35,1) infinite}
 .contact-owl-drift{transform-origin:150px 170px;animation:contact-owl-float 7s ease-in-out infinite}
 .contact-owl-eyes{transform-box:fill-box;transform-origin:center;animation:contact-owl-blink 9s linear infinite;filter:drop-shadow(0 0 5px #d8a74d60)}
 .contact-fireflies{position:absolute;inset:0}
 .contact-fireflies i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#e6c991;box-shadow:0 0 8px #e7b96070;opacity:.3;animation:contact-mote var(--duration,7s) ease-in-out var(--delay,0s) infinite alternate}
 .contact-fireflies i:nth-child(1){--x:8%;--y:59%;--delay:-2s}.contact-fireflies i:nth-child(2){--x:19%;--y:29%;--delay:-5s;--duration:9s}.contact-fireflies i:nth-child(3){--x:32%;--y:77%;--delay:-3s}.contact-fireflies i:nth-child(4){--x:44%;--y:12%;--delay:-7s;--duration:11s}.contact-fireflies i:nth-child(5){--x:67%;--y:24%;--delay:-1s}.contact-fireflies i:nth-child(6){--x:86%;--y:58%;--delay:-4s;--duration:10s}.contact-fireflies i:nth-child(7){--x:74%;--y:81%;--delay:-6s}.contact-fireflies i:nth-child(8){--x:94%;--y:17%;--delay:-8s}.contact-fireflies i:nth-child(9){--x:54%;--y:88%;--delay:-4s}.contact-fireflies i:nth-child(10){--x:25%;--y:49%;--delay:-6s;--duration:8s}.contact-fireflies i:nth-child(11){--x:61%;--y:53%;--delay:-3s}.contact-fireflies i:nth-child(12){--x:5%;--y:10%;--delay:-9s;--duration:12s}
 .contact-fireflies i:nth-child(3n){width:2px;height:2px;background:#b8c6e1}
-.contact-night:not(.is-awake) *,.contact-night.is-resting *{animation-play-state:paused!important}
+.contact-night.contact-night:not(.is-awake) *,.contact-night.contact-night.is-resting *{animation-play-state:paused!important}
+@keyframes contact-wingbeat{0%,100%{transform:rotate(16deg) scaleY(.78)}48%{transform:rotate(-27deg) scaleY(1)}}
 @keyframes contact-owl-float{0%,100%{transform:translateY(3px) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 @keyframes contact-owl-blink{0%,38%,41%,73%,76%,100%{transform:scaleY(1)}39.5%,74.5%{transform:scaleY(.055)}}
 @keyframes contact-mote{0%{transform:translate3d(-5px,10px,0);opacity:.12}50%{opacity:.65}100%{transform:translate3d(12px,-16px,0);opacity:.22}}
-@media(max-width:700px){.contact-night{height:165px;max-width:360px;margin:16px auto -8px}.contact-owl{height:185px;width:222px;bottom:-18px}}
+@media(max-width:700px){.contact-owl{height:310px;width:480px;left:50%;top:230px;bottom:auto;opacity:.24}}
 @keyframes contact-owl-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){
  .contact-night .contact-fireflies i{animation:none!important;opacity:.25}
  .contact-night .contact-owl-drift{animation:contact-owl-breathe 12s ease-in-out infinite!important}
  .contact-night .contact-owl-eyes{animation:contact-owl-blink 12s linear infinite!important}
+ .contact-night .contact-wing{animation-duration:8s;animation-name:contact-wingbeat-soft}
 }
+@keyframes contact-wingbeat-soft{0%,100%{transform:rotate(3deg) scaleY(.94)}50%{transform:rotate(-7deg) scaleY(1)}}
