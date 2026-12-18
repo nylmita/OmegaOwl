@@ -299,6 +299,27 @@ const translations = {
   "Claridad desde el primer paso.": "Clarity from the first step.",
   "Confianza sin excesos.": "Quiet confidence.",
   "Comunicación profesional · Valenza": "Professional communication · Valenza",
+  "Explorar propuestas": "Explore the concepts",
+  "Diseño web": "Web design",
+  "Contenido para redes": "Social content",
+  "Todo": "All work",
+  "Marca personal": "Personal brands",
+  "Empresas": "Companies",
+  "Antes de empezar": "Before we begin",
+  "Una buena idea.": "A good idea.",
+  "Las cosas claras.": "A clear way forward.",
+  "No necesitas tener todo resuelto para dar el primer paso. Estas respuestas te ayudan a preparar tu proyecto.": "You do not need every detail figured out to take the first step. These answers can help you prepare your project.",
+  "Hablemos de lo que necesitas": "Let’s talk about what you need",
+  "¿Qué pasa después de enviarte mi consulta?": "What happens after I send an inquiry?",
+  "Revisamos tu idea, el contenido que tienes y lo que necesitas conseguir. Acordamos el alcance, los entregables y una propuesta antes de comenzar.": "We review your idea, the content you have and what you need to achieve. We agree on the scope, deliverables and proposal before starting.",
+  "¿Puedo contratar solo posts para redes?": "Can I book social media design on its own?",
+  "Sí. Podemos trabajar publicaciones, carruseles, historias o banners sin crear una página web. Definimos juntos los formatos, la cantidad de piezas y las revisiones.": "Yes. We can work on posts, carousels, stories or banners without creating a website. We agree on the formats, number of designs and revisions together.",
+  "¿Y si todavía no tengo textos o imágenes?": "What if I do not have copy or images yet?",
+  "Podemos empezar con una conversación y una lista de lo que hace falta. Te ayudo a organizar la estructura y acordamos qué contenido debes aportar y qué diseño o redacción incluye el proyecto.": "We can start with a conversation and a list of what is needed. I help organize the structure, and we agree on the content you will provide and the design or copywriting included in the project.",
+  "¿Cómo se definen el precio y los tiempos?": "How are pricing and timing decided?",
+  "Dependen del alcance, las funciones y el contenido. La propuesta especifica qué se incluye, las etapas, las revisiones y el calendario que acordemos.": "They depend on the scope, functionality and content. The proposal sets out what is included, the stages, revisions and the schedule we agree on.",
+  "¿Se puede seguir mejorando después?": "Can the website keep improving after launch?",
+  "Sí. Podemos acordar mantenimiento, nuevas secciones, actualizaciones de contenido o seguimiento SEO según lo que necesite tu negocio.": "Yes. We can agree on maintenance, new sections, content updates or SEO monitoring based on your business needs.",
   "Proyecto destacado.": "Featured project.",
   "Sitio de nutrición y bienestar de la Lic. Viannette Lima. Servicios, catálogo de productos y contenidos en español, con una identidad cálida y cercana.": "A nutrition and wellness website for Viannette Lima, featuring services, a product catalog and Spanish-language content with a warm, approachable design.",
   "Ver proyecto": "View project",
@@ -356,7 +377,7 @@ function setLanguage(language,remember=false){
  languageButton.title=language==='en'?'Español':'English';
  languageButton.setAttribute('aria-label',language==='en'?'Switch to Spanish':'Cambiar a inglés');
  document.querySelector('[name="nombre"]').placeholder=language==='en'?'Your name':'Tu nombre';
- document.querySelector('[name="mensaje"]').placeholder=language==='en'?'I need a website for…':'Quiero una página para…';
+ document.querySelector('[name="mensaje"]').placeholder=language==='en'?'Tell me what you would like to create…':'Cuéntame qué te gustaría crear…';
  document.querySelector('[name="correo"]').placeholder=language==='en'?'you@example.com':'tu@correo.com';
  document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'OmegaOwl, home':'OmegaOwl, inicio');
  document.querySelector('.footer-icon[href^="mailto:"]').setAttribute('aria-label',language==='en'?'Email OmegaOwl':'Enviar correo a OmegaOwl');
@@ -365,6 +386,7 @@ function setLanguage(language,remember=false){
  document.querySelector('#carousel-prev').setAttribute('aria-label',language==='en'?'Previous slide':'Diapositiva anterior');
  document.querySelector('#carousel-next').setAttribute('aria-label',language==='en'?'Next slide':'Diapositiva siguiente');
  document.querySelectorAll('img[data-alt-en]').forEach(img=>{img.alt=language==='en'?img.dataset.altEn:img.dataset.altEs});
+ document.querySelector('.gallery-filters').setAttribute('aria-label',language==='en'?'Filter content':'Filtrar contenido');
  document.querySelector('.social-viewport').setAttribute('aria-label',language==='en'?'Social media design collection':'Colección de diseño para redes');
  document.querySelectorAll('.showcase-play').forEach(button=>button.setAttribute('aria-label',button.getAttribute('aria-pressed')==='true'?(language==='en'?'Play preview':'Reproducir recorrido'):(language==='en'?'Pause preview':'Pausar recorrido')));
  document.querySelector('.footer-icon[href^="https://www.facebook"]').setAttribute('aria-label',language==='en'?'OmegaOwl Facebook':'Facebook de OmegaOwl');
@@ -410,18 +432,20 @@ if(contactNight){
 
 function renderCarousel(){
  const viewport=document.querySelector('.social-viewport');
- const items=[...document.querySelectorAll('.gallery-item')];
+ const items=[...document.querySelectorAll('.gallery-item:not([hidden])')];
  if(!viewport||!items.length)return;
  const gap=parseFloat(getComputedStyle(document.querySelector('.social-track')).gap)||24;
  const step=items[0].getBoundingClientRect().width+gap;
  const index=Math.round(viewport.scrollLeft/step);
  const visible=Math.max(1,Math.round((viewport.clientWidth+gap)/step));
  document.querySelector('#carousel-count').textContent=visible===1?`${index+1} / ${items.length}`:`${index+1}–${Math.min(items.length,index+visible)} / ${items.length}`;
+ const progress=document.querySelector('.gallery-progress>span');
+ if(progress){progress.style.width=`${Math.min(100,viewport.clientWidth/viewport.scrollWidth*100)}%`;progress.style.left=`${viewport.scrollLeft/viewport.scrollWidth*100}%`}
  document.querySelector('#carousel-prev').disabled=viewport.scrollLeft<2;
  document.querySelector('#carousel-next').disabled=viewport.scrollLeft+viewport.clientWidth>=viewport.scrollWidth-2;
 }
 const socialViewport=document.querySelector('.social-viewport');
-function moveGallery(direction){const item=document.querySelector('.gallery-item');const gap=parseFloat(getComputedStyle(document.querySelector('.social-track')).gap)||24;socialViewport.scrollBy({left:direction*(item.getBoundingClientRect().width+gap),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
+function moveGallery(direction){const item=document.querySelector('.gallery-item:not([hidden])');const gap=parseFloat(getComputedStyle(document.querySelector('.social-track')).gap)||24;socialViewport.scrollBy({left:direction*(item.getBoundingClientRect().width+gap),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
 document.querySelector('#carousel-prev').addEventListener('click',()=>moveGallery(-1));
 document.querySelector('#carousel-next').addEventListener('click',()=>moveGallery(1));
 socialViewport.addEventListener('scroll',renderCarousel,{passive:true});
@@ -447,3 +471,11 @@ document.querySelectorAll('[data-showcase]').forEach(el=>{
  showcaseObserver.observe(el);syncShowcase(state);
 });
 document.addEventListener('visibilitychange',()=>showcaseStates.forEach(syncShowcase));
+
+function filterGallery(category){
+ document.querySelectorAll('[data-gallery-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.galleryFilter===category)));
+ document.querySelectorAll('.gallery-item').forEach(item=>{item.hidden=category!=='all'&&item.dataset.category!==category});
+ socialViewport.scrollTo({left:0,behavior:'instant'});renderCarousel();
+}
+document.querySelectorAll('[data-gallery-filter]').forEach(button=>button.addEventListener('click',()=>filterGallery(button.dataset.galleryFilter)));
+document.querySelectorAll('[data-gallery-link]').forEach(link=>link.addEventListener('click',()=>filterGallery(link.dataset.galleryLink)));

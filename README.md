@@ -6,10 +6,10 @@ Sitio de diseño y desarrollo web de Javier Fasta. Marca OmegaOwl con el emblema
 
 - Inglés por defecto, español mediante el selector de banderas y preferencia guardada localmente cuando el navegador lo permite.
 - Presentación de Javier, servicios y explicación del proceso: entender la idea, diseñar y revisar, preparar y publicar. Sin cifras de experiencia ni plazos inventados.
-- Nutrivia con captura ligera inicial y visor ampliable. El sitio en vivo, siempre en español, se carga solo al pulsar el botón correspondiente. Depende de que Nutrivia siga permitiendo el contenido embebido.
+- Conceptos ficticios para firmas legales, empresas de arquitectura y marcas personales, con recorridos animados en la propia página y una galería editorial de contenido para redes.
 - Formulario que prepara una consulta para revisión, genera el enlace de WhatsApp y permite descargar el resumen. No envía mensajes automáticamente ni guarda consultas en un servidor. Al editar datos o cambiar idioma, se descarta el enlace anterior.
-- Correo e Instagram personales autorizados por el propietario. El botón flotante de WhatsApp aparece solo cuando contacto o el pie son visibles. El número no se imprime como texto.
-- Animaciones automáticas solicitadas por el propietario. El búho original de ojos dorados parpadea, sigue suavemente el puntero y aparece y se oculta entre sombras en un ciclo de 22 segundos. Comparte canvas con el átomo; toda la escena y las partículas usan un solo ciclo limitado a 30 fps, que se detiene cuando la portada deja de verse o la pestaña queda oculta. Los movimientos de Nutrivia se detienen fuera de pantalla.
+- Correo autorizado por el propietario y enlaces a las cuentas profesionales de OmegaOwl. El botón flotante de WhatsApp aparece solo cuando contacto o el pie son visibles. El número no se imprime como texto.
+- Animaciones automáticas solicitadas por el propietario. El búho original de ojos dorados parpadea, sigue suavemente el puntero y aparece y se oculta entre sombras en un ciclo de 22 segundos. Comparte canvas con el átomo; toda la escena y las partículas usan un solo ciclo limitado a 30 fps, que se detiene cuando la portada deja de verse o la pestaña queda oculta. La escena de contacto muestra un búho pixelado que vuela, aterriza y busca alimento.
 
 ## Archivos
 
@@ -33,7 +33,7 @@ Los antiguos enlaces Workers se mantienen como redirecciones al sitio nuevo medi
 
 ## Pendiente de personalizar
 
-Sustituir correo y redes personales cuando el propietario tenga sus cuentas profesionales. El formulario de contacto sigue requiriendo que el visitante revise y envíe su mensaje desde WhatsApp.
+Sustituir el correo personal cuando el propietario tenga un correo profesional. El formulario de contacto sigue requiriendo que el visitante revise y envíe su mensaje desde WhatsApp.
 
 
 ## Animated showcases and social collection
@@ -49,3 +49,5 @@ The social carousel now uses an editorial direction with original generated phot
 
 
 Editorial visual references: [Making Paul, Holmes Studio](https://www.holmes-studio.com/projects/paul-hanegraaf) and [OFFGRID visual identity](https://www.behance.net/gallery/240840637/OFFGRID-Social-Media-Visual-Identity). These informed composition and typography only. Website photographs were generated as original fictional concept imagery; they do not depict actual clients or commissioned buildings. The two WebP assets total approximately 203 KB and load lazily in the carousel.
+
+Studio polish: compact two-column services, direct hero shortcuts, category filters and a progress rail for the social gallery, photographic architecture scenes, and a bilingual native FAQ. Checked filter reset/navigation, service selection, accordion interaction, language switching and horizontal overflow at 320, 390, 768 px and desktop. No browser console errors observed during this pass.
