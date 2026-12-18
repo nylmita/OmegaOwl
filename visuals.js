@@ -106,14 +106,15 @@
 
   function resize() {
     const rect=hero.getBoundingClientRect();
-    const dpr=Math.min(window.devicePixelRatio||1,1.75);
+    const mobile=window.innerWidth<700;
+    const dpr=Math.min(window.devicePixelRatio||1,mobile?1.35:1.75);
     width=rect.width; height=rect.height;
     background.width=Math.round(width*dpr); background.height=Math.round(height*dpr);
     bg.setTransform(dpr,0,0,dpr,0,0);
     const size=atom.getBoundingClientRect().width;
     atom.width=Math.round(size*dpr); atom.height=Math.round(size*dpr);
     art.setTransform(atom.width/420,0,0,atom.height/420,0,0);
-    stars=Array.from({length:Math.min(135,Math.ceil(width*height/6500))},()=>({
+    stars=Array.from({length:Math.min(window.innerWidth<700?75:135,Math.ceil(width*height/6500))},()=>({
       x:Math.random()*width,y:Math.random()*height,depth:.3+Math.random()*.7,
       phase:Math.random()*Math.PI*2,color:colors[Math.floor(Math.random()*3)]
     }));

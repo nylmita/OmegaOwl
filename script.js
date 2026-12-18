@@ -151,6 +151,34 @@ const translations = {
   "Posts, carruseles, historias y banners con una identidad visual coherente para presentar tu marca y comunicar lo que ofreces.": "Posts, carousels, stories and banners with a consistent visual identity to introduce your brand and communicate what you offer.",
   "Creemos tus publicaciones": "Let’s create your posts",
   "Posts y contenido para redes": "Posts & social media content",
+  "Páginas web y": "Websites &",
+  "contenido para": "content for",
+  "tu marca.": "your brand.",
+  "Diseño páginas web y contenido para redes sociales con una identidad coherente. Desarrollo adaptable, catálogos y seguimiento SEO para profesionales y empresas en Panamá y otros países.": "I design websites and social media content with a consistent identity. Responsive development, catalogs and SEO monitoring for professionals and companies in Panama and beyond.",
+  "Diseño para computadora y celular": "Desktop and mobile design",
+  "Formulario y conexión con WhatsApp": "Inquiry form and WhatsApp connection",
+  "Configuración SEO inicial y publicación": "Initial SEO setup and launch",
+  "Categorías y fichas de productos": "Product categories and detail pages",
+  "Catálogo por WhatsApp o compra en línea, según alcance": "WhatsApp catalog or online checkout, depending on scope",
+  "Guía para actualizar tu contenido": "Guidance for updating your content",
+  "Revisión técnica y de contenido": "Technical and content review",
+  "Seguimiento de visibilidad e informe de mejoras": "Visibility monitoring and improvement reports",
+  "Actualizaciones acordadas según tu sitio": "Updates agreed for your website",
+  "Diseño adaptado a cada formato": "Design adapted to each format",
+  "Piezas listas para publicar y textos acordados": "Ready-to-publish designs with agreed copy",
+  "Cantidad de piezas y revisiones definidas contigo": "Number of designs and revisions agreed with you",
+  "Explorar demostración": "Explore the demo",
+  "Computadora y celular": "Desktop & mobile",
+  "Publicación": "Feed post",
+  "Carrusel interactivo": "Interactive carousel",
+  "Historia vertical": "Vertical story",
+  "Una idea clara, lista para el feed.": "One clear idea, ready for the feed.",
+  "Formato vertical para una conexión directa.": "A vertical format for a direct connection.",
+  "CONVERSEMOS ↗": "LET’S TALK ↗",
+  "Demostración de diseño": "Website design demo",
+  "Computadora": "Desktop",
+  "Celular": "Mobile",
+  "Abrir en otra pestaña ↗": "Open in a new tab ↗",
   "Proyecto destacado.": "Featured project.",
   "Sitio de nutrición y bienestar de la Lic. Viannette Lima. Servicios, catálogo de productos y contenidos en español, con una identidad cálida y cercana.": "A nutrition and wellness website for Viannette Lima, featuring services, a product catalog and Spanish-language content with a warm, approachable design.",
   "Ver proyecto": "View project",
@@ -198,8 +226,8 @@ function setLanguage(language,remember=false){
  resetConsultation();
  document.documentElement.lang=language;
  updateMenuLabel();
- document.title=language==='en'?'OmegaOwl — Web Design & SEO in Panama':'OmegaOwl — Diseño web y SEO en Panamá';
- document.querySelector('meta[name="description"]').content=language==='en'?'Web design, responsive web development, catalogs and SEO monitoring for businesses in Panama and beyond. Explore website concepts and social media design.':'Diseño y desarrollo web adaptable, catálogos y seguimiento SEO para negocios en Panamá. Conoce conceptos de páginas web y diseño para redes sociales.';
+ document.title=language==='en'?'OmegaOwl — Web & Social Media Design in Panama':'OmegaOwl — Diseño web y contenido en Panamá';
+ document.querySelector('meta[name="description"]').content=language==='en'?'Websites and social media design for professionals, companies and personal brands. Responsive development, catalogs and SEO monitoring from Panama.':'Páginas web y contenido para redes sociales. Diseño adaptable, posts, catálogos y seguimiento SEO para profesionales y empresas en Panamá.';
  document.querySelector('#menu').setAttribute('aria-label',language==='en'?'Main navigation':'Navegación principal');
  document.querySelector('.service-list').setAttribute('aria-label',language==='en'?'Services':'Servicios');
  document.querySelector('.tech-icons').setAttribute('aria-label',language==='en'?'Web technologies':'Tecnologías web');
@@ -212,7 +240,12 @@ function setLanguage(language,remember=false){
  document.querySelector('[name="correo"]').placeholder=language==='en'?'you@example.com':'tu@correo.com';
  document.querySelector('.header .brand').setAttribute('aria-label',language==='en'?'OmegaOwl, home':'OmegaOwl, inicio');
  document.querySelector('.footer-icon[href^="mailto:"]').setAttribute('aria-label',language==='en'?'Email OmegaOwl':'Enviar correo a OmegaOwl');
- document.querySelector('.footer-icon[href^="https://www.instagram"]').setAttribute('aria-label',language==='en'?'Javier’s Instagram':'Instagram de Javier');
+ document.querySelector('.footer-icon[href^="https://www.instagram"]').setAttribute('aria-label',language==='en'?'OmegaOwl Instagram':'Instagram de OmegaOwl');
+ renderCarousel();
+ document.querySelector('#carousel-prev').setAttribute('aria-label',language==='en'?'Previous slide':'Diapositiva anterior');
+ document.querySelector('#carousel-next').setAttribute('aria-label',language==='en'?'Next slide':'Diapositiva siguiente');
+ document.querySelector('#concept-close').setAttribute('aria-label',language==='en'?'Close demo':'Cerrar demostración');
+ document.querySelector('.footer-icon[href^="https://www.facebook"]').setAttribute('aria-label',language==='en'?'OmegaOwl Facebook':'Facebook de OmegaOwl');
  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link=>link.setAttribute('aria-label',language==='en'?'Chat on WhatsApp':'Conversar por WhatsApp'));
 }
 languageButton.addEventListener('click',()=>setLanguage(document.documentElement.lang==='en'?'es':'en',true));
@@ -252,3 +285,32 @@ if(contactNight){
  restContactNight();
 
 }
+
+function renderCarousel(){
+ const index=Number(document.querySelector('#carousel-count').dataset.index||0);
+ const en=document.documentElement.lang==='en';
+ const slides=en?[
+ ['Less noise.','More direction.','CLARITY FOR YOUR BRAND'],
+ ['Start with','your purpose.','A MESSAGE THAT MAKES SENSE'],
+ ['One identity.','Every channel.','A CONSISTENT VISUAL LANGUAGE']
+ ]:[['Menos ruido.','Más dirección.','CLARIDAD PARA TU MARCA'],['Empieza por','tu propósito.','UN MENSAJE CON SENTIDO'],['Una identidad.','Cada canal.','UN LENGUAJE VISUAL COHERENTE']];
+ const copy=document.querySelector('#carousel-copy');copy.replaceChildren(document.createTextNode(slides[index][0]),document.createElement('br'),document.createTextNode(slides[index][1]));
+ document.querySelector('#carousel-kicker').textContent=slides[index][2];
+ document.querySelector('#carousel-count').textContent=`${index+1} / 3`;
+}
+for(const [id,step] of [['carousel-prev',-1],['carousel-next',1]])document.getElementById(id).addEventListener('click',()=>{const count=document.querySelector('#carousel-count');count.dataset.index=(Number(count.dataset.index||0)+step+3)%3;renderCarousel()});
+const conceptDialog=document.querySelector('#concept-dialog');
+const demoFrame=document.querySelector('#demo-frame');
+document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>{
+ const url=`demos/${button.dataset.demo}.html?lang=${document.documentElement.lang}`;
+ demoFrame.src=url;demoFrame.title=button.dataset.demoName+' · '+(document.documentElement.lang==='en'?'website concept':'concepto web');
+ document.querySelector('#concept-dialog-brand').textContent=button.dataset.demoName;
+ document.querySelector('#demo-visit').href=url;
+ conceptDialog.classList.remove('mobile-preview');
+ document.querySelectorAll('[data-device]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.device==='desktop')));
+ conceptDialog.showModal();document.body.classList.add('demo-is-open');
+}));
+document.querySelector('#concept-close').addEventListener('click',()=>conceptDialog.close());
+conceptDialog.addEventListener('click',event=>{if(event.target===conceptDialog){const r=conceptDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)conceptDialog.close()}});
+conceptDialog.addEventListener('close',()=>{demoFrame.removeAttribute('src');document.body.classList.remove('demo-is-open')});
+document.querySelectorAll('[data-device]').forEach(button=>button.addEventListener('click',()=>{conceptDialog.classList.toggle('mobile-preview',button.dataset.device==='mobile');document.querySelectorAll('[data-device]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))}));

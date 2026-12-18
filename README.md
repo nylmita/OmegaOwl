@@ -34,3 +34,12 @@ Los antiguos enlaces Workers se mantienen como redirecciones al sitio nuevo medi
 ## Pendiente de personalizar
 
 Sustituir correo y redes personales cuando el propietario tenga sus cuentas profesionales. El formulario de contacto sigue requiriendo que el visitante revise y envíe su mensaje desde WhatsApp.
+
+
+## Concept demos and social content
+
+The homepage offers two original fictional-brand demos (`demos/legal.html` and `demos/architecture.html`) in English and Spanish. The dialog loads them only when opened and supports desktop and mobile previews. Demo pages use local SVG/CSS artwork and do not load external fonts or images. Their contact calls to action lead back to OmegaOwl.
+
+The social collection contains a feed post, a three-slide manual carousel and a vertical story. Services list concrete deliverables; exact project scope and quantities are agreed with the client. The contact form validates locally and prepares a WhatsApp draft for review; it does not send messages.
+
+`build.ps1` includes the `demos` directory and excludes unused Nutrivia images. The homepage animation caps rendering at 30 fps, pauses outside the viewport and limits mobile canvas resolution and particle count.
