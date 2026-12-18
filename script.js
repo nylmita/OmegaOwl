@@ -299,6 +299,12 @@ const translations = {
   "Claridad desde el primer paso.": "Clarity from the first step.",
   "Confianza sin excesos.": "Quiet confidence.",
   "Comunicación profesional · Valenza": "Professional communication · Valenza",
+  "Una identidad que se reconoce.": "An identity worth remembering.",
+  "Explora la colección y amplía cada diseño para conocer la idea detrás de la pieza.": "Explore the collection. Open a design to discover the thinking behind it.",
+  "Ver diseño": "View design",
+  "Cerrar": "Close",
+  "La propuesta": "The concept",
+  "Concepto de muestra con marca ficticia.": "A sample concept for a fictional brand.",
   "Explorar propuestas": "Explore the concepts",
   "Diseño web": "Web design",
   "Contenido para redes": "Social content",
@@ -479,3 +485,43 @@ function filterGallery(category){
 }
 document.querySelectorAll('[data-gallery-filter]').forEach(button=>button.addEventListener('click',()=>filterGallery(button.dataset.galleryFilter)));
 document.querySelectorAll('[data-gallery-link]').forEach(link=>link.addEventListener('click',()=>filterGallery(link.dataset.galleryLink)));
+
+// Expanded artwork stays inside this page, with a short brief for each fictional concept.
+const designDialog=document.querySelector('.design-dialog');
+const designCards=[...document.querySelectorAll('.gallery-item')];
+const designBriefs=[
+ {brand:'Elena / Personal brand',es:['Una presencia propia.','Una fotografía cercana y una voz editorial para presentar a una profesional con personalidad y coherencia.','Dirección de arte, portada de campaña y adaptación para publicaciones.'],en:['A presence of your own.','A warm portrait and an editorial voice introduce an independent professional with personality and consistency.','Art direction, campaign cover and adaptations for social posts.']},
+ {brand:'Elena / Editorial',es:['Una idea que destaca.','Tipografía expresiva y contraste rojovino para comunicar una idea breve sin competir con demasiados elementos.','Diseño tipográfico, sistema de color y piezas para una campaña de marca.'],en:['An idea that stands out.','Expressive typography and burgundy contrast communicate one clear idea with room to breathe.','Typographic design, a color system and assets for a brand campaign.']},
+ {brand:'Elena / Stories',es:['Una conversación empieza aquí.','Una historia vertical combina retrato y pregunta para invitar a conocer a la persona detrás de la marca.','Diseño de historias, composición vertical y llamada a la acción.'],en:['A conversation starts here.','A vertical story pairs a portrait with a question, inviting people to meet the person behind the brand.','Story design, vertical composition and a call to action.']},
+ {brand:'Forma / Architecture',es:['El espacio también comunica.','La luz, los materiales y una composición sobria presentan una propuesta arquitectónica con una identidad reconocible.','Campaña visual, dirección fotográfica conceptual y publicaciones de proyectos.'],en:['Spaces tell a story, too.','Light, materials and a restrained composition give an architectural concept a recognizable identity.','Visual campaign, conceptual photographic direction and project posts.']},
+ {brand:'Valenza / Legal',es:['Claridad para inspirar confianza.','Tipografía clásica, tonos piedra y una estructura ordenada para una firma que quiere comunicar criterio y cercanía.','Identidad editorial y contenido visual para servicios profesionales.'],en:['Clarity that builds confidence.','Classic typography, stone tones and an orderly composition help a firm communicate considered, approachable advice.','Editorial identity and visual content for professional services.']}
+];
+let activeDesign=0;
+function paintDesign(index){
+ activeDesign=index;
+ const lang=document.documentElement.lang==='en'?'en':'es';
+ const brief=designBriefs[index];
+ const art=designCards[index].querySelector('.campaign-art').cloneNode(true);
+ document.querySelector('.design-preview').replaceChildren(art);
+ document.querySelector('.design-brand').textContent=lang==='en'?brief.brand:brief.brand.replace('Personal brand','Marca personal').replace('Stories','Historias').replace('Architecture','Arquitectura');
+ document.querySelector('#design-title').textContent=brief[lang][0];
+ document.querySelector('#design-description').textContent=brief[lang][1];
+ document.querySelector('#design-scope').textContent=brief[lang][2];
+ const available=designCards.filter(card=>!card.hidden);
+ const position=available.indexOf(designCards[index]);
+ document.querySelector('.design-position').textContent=`${position+1} / ${available.length}`;
+ document.querySelector('.design-previous').disabled=position===0;
+ document.querySelector('.design-next').disabled=position===available.length-1;
+ document.querySelector('.design-previous').setAttribute('aria-label',lang==='en'?'Previous design':'Diseño anterior');
+ document.querySelector('.design-next').setAttribute('aria-label',lang==='en'?'Next design':'Diseño siguiente');
+ designDialog.scrollTop=0;
+}
+document.querySelectorAll('[data-design-open]').forEach(button=>button.addEventListener('click',()=>{
+ paintDesign(Number(button.dataset.designOpen));designDialog.showModal();
+}));
+document.querySelector('.design-close').addEventListener('click',()=>designDialog.close());
+designDialog.addEventListener('click',event=>{if(event.target===designDialog){const box=designDialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)designDialog.close()}});
+designDialog.querySelector('a[href="#contacto"]').addEventListener('click',()=>designDialog.close());
+function stepDesign(direction){const available=designCards.filter(card=>!card.hidden);const index=available.indexOf(designCards[activeDesign])+direction;if(available[index])paintDesign(designCards.indexOf(available[index]))}
+document.querySelector('.design-previous').addEventListener('click',()=>stepDesign(-1));
+document.querySelector('.design-next').addEventListener('click',()=>stepDesign(1));
