@@ -43,3 +43,9 @@ The homepage presents two fictional-brand concepts directly in the page. Each ha
 The social design collection is a five-item horizontal carousel with scroll snapping, previous/next controls, a visible range counter and arrow-key support. It shows brand, educational, story, architecture and legal campaign artwork, with English and Spanish copy. The contact form continues to prepare a draft locally, without sending it.
 
 Validation: checked automatic scene changes, manual scene selection, pause/resume, carousel movement, language switching, and layouts at desktop, 390 px and 320 px. JavaScript syntax and build checks pass.
+
+
+The social carousel now uses an editorial direction with original generated photography stored in `assets/social-editorial-v1.webp` and `assets/social-architecture-v1.webp`. Live HTML text remains bilingual. Cards are original fictional brand concepts. Visual research included Holmes Studio's Making Paul identity and Behance editorial social campaigns; no source artwork was copied into the site.
+
+
+Editorial visual references: [Making Paul, Holmes Studio](https://www.holmes-studio.com/projects/paul-hanegraaf) and [OFFGRID visual identity](https://www.behance.net/gallery/240840637/OFFGRID-Social-Media-Visual-Identity). These informed composition and typography only. Website photographs were generated as original fictional concept imagery; they do not depict actual clients or commissioned buildings. The two WebP assets total approximately 203 KB and load lazily in the carousel.
