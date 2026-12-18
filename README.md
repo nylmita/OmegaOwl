@@ -36,10 +36,10 @@ Los antiguos enlaces Workers se mantienen como redirecciones al sitio nuevo medi
 Sustituir correo y redes personales cuando el propietario tenga sus cuentas profesionales. El formulario de contacto sigue requiriendo que el visitante revise y envíe su mensaje desde WhatsApp.
 
 
-## Concept demos and social content
+## Animated showcases and social collection
 
-The homepage offers two original fictional-brand demos (`demos/legal.html` and `demos/architecture.html`) in English and Spanish. The dialog loads them only when opened and supports desktop and mobile previews. Demo pages use local SVG/CSS artwork and do not load external fonts or images. Their contact calls to action lead back to OmegaOwl.
+The homepage presents two fictional-brand concepts directly in the page. Each has three animated scenes and manual scene controls. Playback stops outside the viewport, on background tabs, and while hovering or using scene controls. A compact play/pause control is available. No dialog or embedded website is needed. Standalone files in `demos/` remain as reference concepts.
 
-The social collection contains a feed post, a three-slide manual carousel and a vertical story. Services list concrete deliverables; exact project scope and quantities are agreed with the client. The contact form validates locally and prepares a WhatsApp draft for review; it does not send messages.
+The social design collection is a five-item horizontal carousel with scroll snapping, previous/next controls, a visible range counter and arrow-key support. It shows brand, educational, story, architecture and legal campaign artwork, with English and Spanish copy. The contact form continues to prepare a draft locally, without sending it.
 
-`build.ps1` includes the `demos` directory and excludes unused Nutrivia images. The homepage animation caps rendering at 30 fps, pauses outside the viewport and limits mobile canvas resolution and particle count.
+Validation: checked automatic scene changes, manual scene selection, pause/resume, carousel movement, language switching, and layouts at desktop, 390 px and 320 px. JavaScript syntax and build checks pass.

@@ -179,6 +179,85 @@ const translations = {
   "Computadora": "Desktop",
   "Celular": "Mobile",
   "Abrir en otra pestaña ↗": "Open in a new tab ↗",
+  "Vista animada": "Animated preview",
+  "ASESORÍA CON PERSPECTIVA": "ADVICE WITH PERSPECTIVE",
+  "Claridad para tu empresa.": "Clarity for your business.",
+  "Confianza para tu futuro.": "Confidence for your future.",
+  "Corporativo": "Corporate",
+  "Patrimonio": "Private wealth",
+  "Contratos": "Contracts",
+  "ÁREAS DE PRÁCTICA": "PRACTICE AREAS",
+  "puesta en contexto.": "in context.",
+  "Tu empresa.": "Your business.",
+  "Constitución, acuerdos y decisiones comerciales.": "Formation, agreements and commercial decisions.",
+  "Tu patrimonio.": "Your wealth.",
+  "Organización y una mirada de largo plazo.": "Organization and a long-term perspective.",
+  "Tus acuerdos.": "Your agreements.",
+  "Relaciones claras desde el primer paso.": "Clear relationships from the first step.",
+  "EL SIGUIENTE PASO": "THE NEXT STEP",
+  "Una buena": "A good",
+  "conversación": "conversation",
+  "lo cambia todo.": "changes everything.",
+  "Conversemos ↗": "Let’s talk ↗",
+  "Una firma cercana.": "An approachable firm.",
+  "Una presencia a su altura.": "A presence to match.",
+  "Portada": "Overview",
+  "Especialidades": "Expertise",
+  "ARQUITECTURA PARA HABITAR": "ARCHITECTURE FOR LIVING",
+  "Diseño con intención.": "Thoughtful design.",
+  "Espacios con sentido.": "Meaningful spaces.",
+  "PROYECTOS CONCEPTUALES": "CONCEPT PROJECTS",
+  "Una mirada.": "One perspective.",
+  "Muchas formas de habitar.": "Many ways to live.",
+  "Luz, calma y espacios abiertos.": "Light, calm and open spaces.",
+  "Una nueva forma de trabajar.": "A new way to work.",
+  "Estudio": "Studio",
+  "EL ESTUDIO": "THE STUDIO",
+  "La forma sigue": "Form follows",
+  "a la vida.": "life.",
+  "Contexto, materiales y personas.": "Context, materials and people.",
+  "Todo empieza por escuchar.": "It all starts with listening.",
+  "Diseñemos el siguiente espacio ↗": "Let’s design the next space ↗",
+  "Una marca. Distintas maneras de contarla.": "One brand. Many ways to tell its story.",
+  "Desliza para explorar publicaciones, ideas y campañas.": "Swipe to explore posts, ideas and campaigns.",
+  "CONSULTORÍA / ESTRATEGIA": "CONSULTING / STRATEGY",
+  "Tu marca": "Your brand",
+  "tiene mucho": "has a lot",
+  "que decir.": "to say.",
+  "ENCUENTRA TU VOZ ↗": "FIND YOUR VOICE ↗",
+  "Ideas claras.": "Clear ideas.",
+  "Una presencia que se reconoce.": "A recognizable presence.",
+  "Una voz propia.": "A voice of your own.",
+  "Publicación de marca · Elena": "Brand post · Elena",
+  "GUÍA DE MARCA": "BRAND GUIDE",
+  "Define tu propósito.": "Define your purpose.",
+  "Habla con claridad.": "Speak clearly.",
+  "Diseña con intención.": "Design with intention.",
+  "GUARDA ESTA IDEA": "SAVE THIS IDEA",
+  "Contenido que aporta.": "Content with value.",
+  "Diseño educativo · Elena": "Educational design · Elena",
+  "El siguiente": "Your next",
+  "capítulo": "chapter",
+  "es tuyo.": "starts here.",
+  "¿Tu marca refleja lo que haces?": "Does your brand reflect what you do?",
+  "Hablemos de tu idea ↗": "Let’s talk about your idea ↗",
+  "ESPACIO PARA CRECER": "ROOM TO GROW",
+  "Diseñado para conectar.": "Designed to connect.",
+  "Una conversación directa.": "A direct conversation.",
+  "Historia vertical · Elena": "Vertical story · Elena",
+  "ESTUDIO DE ARQUITECTURA": "ARCHITECTURE STUDIO",
+  "Diseñar": "Designing",
+  "otra forma": "a new way",
+  "de vivir.": "to live.",
+  "ESPACIOS / PERSONAS / CONTEXTO": "SPACES / PEOPLE / CONTEXT",
+  "Proyectos que se recuerdan.": "Projects worth remembering.",
+  "Campaña de estudio · Forma": "Studio campaign · Forma",
+  "Decisiones claras.": "Clear decisions.",
+  "Mirada de futuro.": "A forward view.",
+  "Empresa · Patrimonio · Acuerdos": "Business · Wealth · Agreements",
+  "EMPECEMOS POR CONVERSAR ↗": "LET’S START A CONVERSATION ↗",
+  "Confianza, también en redes.": "Confidence, on social media too.",
+  "Publicación profesional · Valenza": "Professional post · Valenza",
   "Proyecto destacado.": "Featured project.",
   "Sitio de nutrición y bienestar de la Lic. Viannette Lima. Servicios, catálogo de productos y contenidos en español, con una identidad cálida y cercana.": "A nutrition and wellness website for Viannette Lima, featuring services, a product catalog and Spanish-language content with a warm, approachable design.",
   "Ver proyecto": "View project",
@@ -244,7 +323,8 @@ function setLanguage(language,remember=false){
  renderCarousel();
  document.querySelector('#carousel-prev').setAttribute('aria-label',language==='en'?'Previous slide':'Diapositiva anterior');
  document.querySelector('#carousel-next').setAttribute('aria-label',language==='en'?'Next slide':'Diapositiva siguiente');
- document.querySelector('#concept-close').setAttribute('aria-label',language==='en'?'Close demo':'Cerrar demostración');
+ document.querySelector('.social-viewport').setAttribute('aria-label',language==='en'?'Social media design collection':'Colección de diseño para redes');
+ document.querySelectorAll('.showcase-play').forEach(button=>button.setAttribute('aria-label',button.getAttribute('aria-pressed')==='true'?(language==='en'?'Play preview':'Reproducir recorrido'):(language==='en'?'Pause preview':'Pausar recorrido')));
  document.querySelector('.footer-icon[href^="https://www.facebook"]').setAttribute('aria-label',language==='en'?'OmegaOwl Facebook':'Facebook de OmegaOwl');
  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link=>link.setAttribute('aria-label',language==='en'?'Chat on WhatsApp':'Conversar por WhatsApp'));
 }
@@ -287,30 +367,41 @@ if(contactNight){
 }
 
 function renderCarousel(){
- const index=Number(document.querySelector('#carousel-count').dataset.index||0);
- const en=document.documentElement.lang==='en';
- const slides=en?[
- ['Less noise.','More direction.','CLARITY FOR YOUR BRAND'],
- ['Start with','your purpose.','A MESSAGE THAT MAKES SENSE'],
- ['One identity.','Every channel.','A CONSISTENT VISUAL LANGUAGE']
- ]:[['Menos ruido.','Más dirección.','CLARIDAD PARA TU MARCA'],['Empieza por','tu propósito.','UN MENSAJE CON SENTIDO'],['Una identidad.','Cada canal.','UN LENGUAJE VISUAL COHERENTE']];
- const copy=document.querySelector('#carousel-copy');copy.replaceChildren(document.createTextNode(slides[index][0]),document.createElement('br'),document.createTextNode(slides[index][1]));
- document.querySelector('#carousel-kicker').textContent=slides[index][2];
- document.querySelector('#carousel-count').textContent=`${index+1} / 3`;
+ const viewport=document.querySelector('.social-viewport');
+ const items=[...document.querySelectorAll('.gallery-item')];
+ if(!viewport||!items.length)return;
+ const gap=parseFloat(getComputedStyle(document.querySelector('.social-track')).gap)||24;
+ const step=items[0].getBoundingClientRect().width+gap;
+ const index=Math.round(viewport.scrollLeft/step);
+ const visible=Math.max(1,Math.round((viewport.clientWidth+gap)/step));
+ document.querySelector('#carousel-count').textContent=visible===1?`${index+1} / ${items.length}`:`${index+1}–${Math.min(items.length,index+visible)} / ${items.length}`;
+ document.querySelector('#carousel-prev').disabled=viewport.scrollLeft<2;
+ document.querySelector('#carousel-next').disabled=viewport.scrollLeft+viewport.clientWidth>=viewport.scrollWidth-2;
 }
-for(const [id,step] of [['carousel-prev',-1],['carousel-next',1]])document.getElementById(id).addEventListener('click',()=>{const count=document.querySelector('#carousel-count');count.dataset.index=(Number(count.dataset.index||0)+step+3)%3;renderCarousel()});
-const conceptDialog=document.querySelector('#concept-dialog');
-const demoFrame=document.querySelector('#demo-frame');
-document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>{
- const url=`demos/${button.dataset.demo}.html?lang=${document.documentElement.lang}`;
- demoFrame.src=url;demoFrame.title=button.dataset.demoName+' · '+(document.documentElement.lang==='en'?'website concept':'concepto web');
- document.querySelector('#concept-dialog-brand').textContent=button.dataset.demoName;
- document.querySelector('#demo-visit').href=url;
- conceptDialog.classList.remove('mobile-preview');
- document.querySelectorAll('[data-device]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.device==='desktop')));
- conceptDialog.showModal();document.body.classList.add('demo-is-open');
-}));
-document.querySelector('#concept-close').addEventListener('click',()=>conceptDialog.close());
-conceptDialog.addEventListener('click',event=>{if(event.target===conceptDialog){const r=conceptDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)conceptDialog.close()}});
-conceptDialog.addEventListener('close',()=>{demoFrame.removeAttribute('src');document.body.classList.remove('demo-is-open')});
-document.querySelectorAll('[data-device]').forEach(button=>button.addEventListener('click',()=>{conceptDialog.classList.toggle('mobile-preview',button.dataset.device==='mobile');document.querySelectorAll('[data-device]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))}));
+const socialViewport=document.querySelector('.social-viewport');
+function moveGallery(direction){const item=document.querySelector('.gallery-item');const gap=parseFloat(getComputedStyle(document.querySelector('.social-track')).gap)||24;socialViewport.scrollBy({left:direction*(item.getBoundingClientRect().width+gap),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
+document.querySelector('#carousel-prev').addEventListener('click',()=>moveGallery(-1));
+document.querySelector('#carousel-next').addEventListener('click',()=>moveGallery(1));
+socialViewport.addEventListener('scroll',renderCarousel,{passive:true});
+socialViewport.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();moveGallery(event.key==='ArrowRight'?1:-1)}});
+new ResizeObserver(renderCarousel).observe(socialViewport);
+const showcaseStates=[];
+function paintShowcase(state,index){state.index=index;state.el.querySelectorAll('[data-scene]').forEach((scene,i)=>scene.classList.toggle('is-active',i===index));state.el.querySelectorAll('[data-scene-index]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))}
+function syncShowcase(state){
+ clearTimeout(state.timer);
+ const playing=state.visible&&!state.paused&&!state.hover&&!state.focus&&!document.hidden;
+ state.el.classList.toggle('is-playing',playing);
+ const en=document.documentElement.lang==='en';const button=state.el.querySelector('.showcase-play');
+ button.textContent=state.paused?'▶':'Ⅱ';button.setAttribute('aria-pressed',String(state.paused));button.setAttribute('aria-label',state.paused?(en?'Play preview':'Reproducir recorrido'):(en?'Pause preview':'Pausar recorrido'));
+ if(playing)state.timer=setTimeout(()=>{paintShowcase(state,(state.index+1)%3);syncShowcase(state)},matchMedia('(prefers-reduced-motion:reduce)').matches?6500:4200);
+}
+const showcaseObserver=new IntersectionObserver(entries=>{for(const entry of entries){const state=showcaseStates.find(s=>s.el===entry.target);if(state){state.visible=entry.isIntersecting;syncShowcase(state)}}},{threshold:.2});
+document.querySelectorAll('[data-showcase]').forEach(el=>{
+ const state={el,index:0,visible:false,paused:false,hover:false,focus:false,timer:0};showcaseStates.push(state);
+ el.querySelectorAll('[data-scene-index]').forEach(button=>button.addEventListener('click',()=>{paintShowcase(state,Number(button.dataset.sceneIndex));syncShowcase(state)}));
+ el.querySelector('.showcase-play').addEventListener('click',()=>{state.paused=!state.paused;if(!state.paused){state.hover=false;state.focus=false}syncShowcase(state)});
+ el.addEventListener('mouseenter',()=>{state.hover=true;syncShowcase(state)});el.addEventListener('mouseleave',()=>{state.hover=false;syncShowcase(state)});
+ el.addEventListener('focusin',()=>{state.focus=true;syncShowcase(state)});el.addEventListener('focusout',event=>{if(!el.contains(event.relatedTarget)){state.focus=false;syncShowcase(state)}});
+ showcaseObserver.observe(el);syncShowcase(state);
+});
+document.addEventListener('visibilitychange',()=>showcaseStates.forEach(syncShowcase));
