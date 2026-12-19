@@ -303,6 +303,13 @@ const translations = {
   "Explora la colección y amplía cada diseño para conocer la idea detrás de la pieza.": "Explore the collection. Open a design to discover the thinking behind it.",
   "Anterior": "Previous",
   "Siguiente": "Next",
+  "ESTRATEGIA DE MARCA": "BRAND STRATEGY",
+  "De la inspiración al siguiente paso.": "From inspiration to your next step.",
+  "Ideas con": "Ideas with",
+  "dirección.": "direction.",
+  "DALE FORMA A TU VISIÓN": "GIVE YOUR VISION SHAPE",
+  "Ideas con identidad.": "Ideas with identity.",
+  "Campaña de marca · Consultoría": "Brand campaign · Consulting",
   "Ver diseño": "View design",
   "Cerrar": "Close",
   "La propuesta": "The concept",
@@ -495,7 +502,7 @@ const designDialog=document.querySelector('.design-dialog');
 const designCards=[...document.querySelectorAll('.gallery-item')];
 const designBriefs=[
  {brand:'Elena / Personal brand',es:['Una presencia propia.','Una fotografía cercana y una voz editorial para presentar a una profesional con personalidad y coherencia.','Dirección de arte, portada de campaña y adaptación para publicaciones.'],en:['A presence of your own.','A warm portrait and an editorial voice introduce an independent professional with personality and consistency.','Art direction, campaign cover and adaptations for social posts.']},
- {brand:'Elena / Editorial',es:['Una idea que destaca.','Tipografía expresiva y contraste rojovino para comunicar una idea breve sin competir con demasiados elementos.','Diseño tipográfico, sistema de color y piezas para una campaña de marca.'],en:['An idea that stands out.','Expressive typography and burgundy contrast communicate one clear idea with room to breathe.','Typographic design, a color system and assets for a brand campaign.']},
+ {brand:'Elena / Editorial',es:['Dale forma a tu visión.','Luz cálida, papelería y materiales reales construyen una imagen cercana para una marca de consultoría. Un mensaje breve conecta la inspiración con el siguiente paso.','Dirección de arte, fotografía conceptual y diseño de una campaña para redes.'],en:['Give your vision shape.','Warm light, stationery and tactile materials create an approachable image for a consulting brand. A short message connects inspiration with the next step.','Art direction, conceptual photography and social campaign design.']},
  {brand:'Elena / Stories',es:['Una conversación empieza aquí.','Una historia vertical combina retrato y pregunta para invitar a conocer a la persona detrás de la marca.','Diseño de historias, composición vertical y llamada a la acción.'],en:['A conversation starts here.','A vertical story pairs a portrait with a question, inviting people to meet the person behind the brand.','Story design, vertical composition and a call to action.']},
  {brand:'Forma / Architecture',es:['El espacio también comunica.','La luz, los materiales y una composición sobria presentan una propuesta arquitectónica con una identidad reconocible.','Campaña visual, dirección fotográfica conceptual y publicaciones de proyectos.'],en:['Spaces tell a story, too.','Light, materials and a restrained composition give an architectural concept a recognizable identity.','Visual campaign, conceptual photographic direction and project posts.']},
  {brand:'Valenza / Legal',es:['Claridad para inspirar confianza.','Tipografía clásica, tonos piedra y una estructura ordenada para una firma que quiere comunicar criterio y cercanía.','Identidad editorial y contenido visual para servicios profesionales.'],en:['Clarity that builds confidence.','Classic typography, stone tones and an orderly composition help a firm communicate considered, approachable advice.','Editorial identity and visual content for professional services.']}
