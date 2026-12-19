@@ -228,14 +228,14 @@ const translations = {
   "Ideas claras.": "Clear ideas.",
   "Una presencia que se reconoce.": "A recognizable presence.",
   "Una voz propia.": "A voice of your own.",
-  "Publicación de marca · Elena": "Brand post · Elena",
+  "Publicación de marca · Norte Studio": "Brand post · Norte Studio",
   "GUÍA DE MARCA": "BRAND GUIDE",
   "Define tu propósito.": "Define your purpose.",
   "Habla con claridad.": "Speak clearly.",
   "Diseña con intención.": "Design with intention.",
   "GUARDA ESTA IDEA": "SAVE THIS IDEA",
   "Contenido que aporta.": "Content with value.",
-  "Diseño educativo · Elena": "Educational design · Elena",
+  "Diseño educativo · Norte Studio": "Educational design · Norte Studio",
   "El siguiente": "Your next",
   "capítulo": "chapter",
   "es tuyo.": "starts here.",
@@ -244,7 +244,7 @@ const translations = {
   "ESPACIO PARA CRECER": "ROOM TO GROW",
   "Diseñado para conectar.": "Designed to connect.",
   "Una conversación directa.": "A direct conversation.",
-  "Historia vertical · Elena": "Vertical story · Elena",
+  "Historia vertical · Norte Studio": "Vertical story · Norte Studio",
   "ESTUDIO DE ARQUITECTURA": "ARCHITECTURE STUDIO",
   "Diseñar": "Designing",
   "otra forma": "a new way",
@@ -501,9 +501,9 @@ document.querySelectorAll('[data-gallery-link]').forEach(link=>link.addEventList
 const designDialog=document.querySelector('.design-dialog');
 const designCards=[...document.querySelectorAll('.gallery-item')];
 const designBriefs=[
- {brand:'Elena / Personal brand',es:['Una presencia propia.','Una fotografía cercana y una voz editorial para presentar a una profesional con personalidad y coherencia.','Dirección de arte, portada de campaña y adaptación para publicaciones.'],en:['A presence of your own.','A warm portrait and an editorial voice introduce an independent professional with personality and consistency.','Art direction, campaign cover and adaptations for social posts.']},
- {brand:'Elena / Editorial',es:['Dale forma a tu visión.','Luz cálida, papelería y materiales reales construyen una imagen cercana para una marca de consultoría. Un mensaje breve conecta la inspiración con el siguiente paso.','Dirección de arte, fotografía conceptual y diseño de una campaña para redes.'],en:['Give your vision shape.','Warm light, stationery and tactile materials create an approachable image for a consulting brand. A short message connects inspiration with the next step.','Art direction, conceptual photography and social campaign design.']},
- {brand:'Elena / Stories',es:['Una conversación empieza aquí.','Una historia vertical combina retrato y pregunta para invitar a conocer a la persona detrás de la marca.','Diseño de historias, composición vertical y llamada a la acción.'],en:['A conversation starts here.','A vertical story pairs a portrait with a question, inviting people to meet the person behind the brand.','Story design, vertical composition and a call to action.']},
+ {brand:'Norte Studio / Personal brand',es:['Una presencia propia.','Una fotografía cercana y una voz editorial para presentar a una profesional con personalidad y coherencia.','Dirección de arte, portada de campaña y adaptación para publicaciones.'],en:['A presence of your own.','A warm portrait and an editorial voice introduce an independent professional with personality and consistency.','Art direction, campaign cover and adaptations for social posts.']},
+ {brand:'Norte Studio / Editorial',es:['Dale forma a tu visión.','Luz cálida, papelería y materiales reales construyen una imagen cercana para una marca de consultoría. Un mensaje breve conecta la inspiración con el siguiente paso.','Dirección de arte, fotografía conceptual y diseño de una campaña para redes.'],en:['Give your vision shape.','Warm light, stationery and tactile materials create an approachable image for a consulting brand. A short message connects inspiration with the next step.','Art direction, conceptual photography and social campaign design.']},
+ {brand:'Norte Studio / Stories',es:['Una conversación empieza aquí.','Una historia vertical combina retrato y pregunta para invitar a conocer a la persona detrás de la marca.','Diseño de historias, composición vertical y llamada a la acción.'],en:['A conversation starts here.','A vertical story pairs a portrait with a question, inviting people to meet the person behind the brand.','Story design, vertical composition and a call to action.']},
  {brand:'Forma / Architecture',es:['El espacio también comunica.','La luz, los materiales y una composición sobria presentan una propuesta arquitectónica con una identidad reconocible.','Campaña visual, dirección fotográfica conceptual y publicaciones de proyectos.'],en:['Spaces tell a story, too.','Light, materials and a restrained composition give an architectural concept a recognizable identity.','Visual campaign, conceptual photographic direction and project posts.']},
  {brand:'Valenza / Legal',es:['Claridad para inspirar confianza.','Tipografía clásica, tonos piedra y una estructura ordenada para una firma que quiere comunicar criterio y cercanía.','Identidad editorial y contenido visual para servicios profesionales.'],en:['Clarity that builds confidence.','Classic typography, stone tones and an orderly composition help a firm communicate considered, approachable advice.','Editorial identity and visual content for professional services.']}
 ];
