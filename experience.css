@@ -126,3 +126,6 @@
 /* Keep both story panels stretched across the full artwork. */
 .editorial-story{grid-template-columns:minmax(0,1fr);justify-content:stretch}.story-editorial-photo,.story-editorial-copy{min-width:0;width:100%}.design-preview .story-editorial-photo>img{object-fit:cover;object-position:center 40%}
 .social-gallery .gallery-heading h4{margin:0}.story-editorial-photo>img,.design-preview .story-editorial-photo>img{object-position:center 15%}
+/* Make gallery navigation explicit rather than using an unexplained numeric range. */
+.social-gallery .gallery-heading{display:block}.social-gallery .gallery-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;width:100%;margin-top:22px;align-items:center}.social-gallery .gallery-controls button{display:flex;align-items:center;justify-content:center;gap:12px;width:auto;min-height:44px;height:auto;padding:11px 16px;border-radius:6px;font-size:12px}.social-gallery #carousel-count{font-size:12px;line-height:1.5;text-align:center;color:#cbb7c5}.social-gallery .gallery-controls button:disabled{opacity:.4}.social-gallery .gallery-controls button:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+@media(max-width:650px){.social-gallery .gallery-controls{gap:8px}.social-gallery .gallery-controls button{font-size:11px;padding:10px 9px;gap:6px}.social-gallery #carousel-count{font-size:10px}}

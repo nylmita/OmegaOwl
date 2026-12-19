@@ -301,6 +301,8 @@ const translations = {
   "Comunicación profesional · Valenza": "Professional communication · Valenza",
   "Una identidad que se reconoce.": "An identity worth remembering.",
   "Explora la colección y amplía cada diseño para conocer la idea detrás de la pieza.": "Explore the collection. Open a design to discover the thinking behind it.",
+  "Anterior": "Previous",
+  "Siguiente": "Next",
   "Ver diseño": "View design",
   "Cerrar": "Close",
   "La propuesta": "The concept",
@@ -444,7 +446,9 @@ function renderCarousel(){
  const step=items[0].getBoundingClientRect().width+gap;
  const index=Math.round(viewport.scrollLeft/step);
  const visible=Math.max(1,Math.round((viewport.clientWidth+gap)/step));
- document.querySelector('#carousel-count').textContent=visible===1?`${index+1} / ${items.length}`:`${index+1}–${Math.min(items.length,index+visible)} / ${items.length}`;
+ const first=Math.min(items.length,index+1),last=Math.min(items.length,index+visible);
+ const english=document.documentElement.lang==='en';
+ document.querySelector('#carousel-count').textContent=first===last?(english?`Showing design ${first} of ${items.length}`:`Mostrando diseño ${first} de ${items.length}`):(english?`Showing designs ${first} to ${last} of ${items.length}`:`Mostrando diseños del ${first} al ${last} de ${items.length}`);
  const progress=document.querySelector('.gallery-progress>span');
  if(progress){progress.style.width=`${Math.min(100,viewport.clientWidth/viewport.scrollWidth*100)}%`;progress.style.left=`${viewport.scrollLeft/viewport.scrollWidth*100}%`}
  document.querySelector('#carousel-prev').disabled=viewport.scrollLeft<2;
