@@ -310,6 +310,9 @@ const translations = {
   "DALE FORMA A TU VISIÓN": "GIVE YOUR VISION SHAPE",
   "Ideas con identidad.": "Ideas with identity.",
   "Campaña de marca · Consultoría": "Brand campaign · Consulting",
+  "Criterio para": "Counsel for",
+  "lo que importa.": "what matters.",
+  "& ASOCIADOS": "& ASSOCIATES",
   "Ver diseño": "View design",
   "Cerrar": "Close",
   "La propuesta": "The concept",
@@ -505,7 +508,7 @@ const designBriefs=[
  {brand:'Norte Studio / Editorial',es:['Dale forma a tu visión.','Luz cálida, papelería y materiales reales construyen una imagen cercana para una marca de consultoría. Un mensaje breve conecta la inspiración con el siguiente paso.','Dirección de arte, fotografía conceptual y diseño de una campaña para redes.'],en:['Give your vision shape.','Warm light, stationery and tactile materials create an approachable image for a consulting brand. A short message connects inspiration with the next step.','Art direction, conceptual photography and social campaign design.']},
  {brand:'Norte Studio / Stories',es:['Una conversación empieza aquí.','Una historia vertical combina retrato y pregunta para invitar a conocer a la persona detrás de la marca.','Diseño de historias, composición vertical y llamada a la acción.'],en:['A conversation starts here.','A vertical story pairs a portrait with a question, inviting people to meet the person behind the brand.','Story design, vertical composition and a call to action.']},
  {brand:'Forma / Architecture',es:['El espacio también comunica.','La luz, los materiales y una composición sobria presentan una propuesta arquitectónica con una identidad reconocible.','Campaña visual, dirección fotográfica conceptual y publicaciones de proyectos.'],en:['Spaces tell a story, too.','Light, materials and a restrained composition give an architectural concept a recognizable identity.','Visual campaign, conceptual photographic direction and project posts.']},
- {brand:'Valenza / Legal',es:['Claridad para inspirar confianza.','Tipografía clásica, tonos piedra y una estructura ordenada para una firma que quiere comunicar criterio y cercanía.','Identidad editorial y contenido visual para servicios profesionales.'],en:['Clarity that builds confidence.','Classic typography, stone tones and an orderly composition help a firm communicate considered, approachable advice.','Editorial identity and visual content for professional services.']}
+ {brand:'Valenza / Legal',es:['Claridad para inspirar confianza.','Arquitectura de piedra, sombras azules y luz dorada acompañan un mensaje claro. Una campaña sobria para presentar servicios jurídicos con personalidad.','Identidad editorial y contenido visual para servicios profesionales.'],en:['Clarity that builds confidence.','Stone architecture, blue shadows and golden light frame a clear message. A restrained campaign gives professional legal services a distinctive presence.','Editorial identity and visual content for professional services.']}
 ];
 let activeDesign=0;
 function paintDesign(index){
